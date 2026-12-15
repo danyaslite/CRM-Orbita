@@ -12,7 +12,12 @@
 <body>
   <main>
     <div class="bar"><span class="brand">◉ Орбита CRM</span></div>
-    <iframe src="https://orbita-crm-s1l9qw.lastfrond512.chatgpt.site/" title="Орбита CRM" allow="clipboard-read; clipboard-write"></iframe>
+    <iframe id="crm" title="Орбита CRM" allow="clipboard-read; clipboard-write"></iframe>
   </main>
+<script>
+const page=new URLSearchParams(location.search).get("page");
+const path=["apply","social","requests"].includes(page)?page:"";
+document.getElementById("crm").src="https://orbita-crm-s1l9qw.lastfrond512.chatgpt.site/"+path+"?embed=1";
+</script>
 </body>
 </html>
