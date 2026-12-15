@@ -1,23 +1,11 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111a49">
-  <title>Орбита CRM</title>
-  <style>
-    *{box-sizing:border-box}html,body{height:100%;margin:0}body{font:15px system-ui,-apple-system,"Segoe UI",sans-serif;color:#f8faff;background:#111a49}main{height:100%;display:flex;flex-direction:column}.bar{height:48px;flex:none;display:flex;align-items:center;padding:0 16px;background:#111a49}.brand{font-weight:650;letter-spacing:.01em}iframe{width:100%;height:calc(100% - 48px);border:0;background:#f8faff;flex:1}
-  </style>
-</head>
-<body>
-  <main>
-    <div class="bar"><span class="brand">◉ Орбита CRM</span></div>
-    <iframe id="crm" title="Орбита CRM" allow="clipboard-read; clipboard-write"></iframe>
-  </main>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111a49"><title>Орбита CRM</title>
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{overflow:hidden;background:#111a49;font:16px Inter,system-ui,-apple-system,"Segoe UI",sans-serif}main,#crm{position:fixed;inset:0;width:100%;height:100%;border:0}#crm{background:#f5f7fc;opacity:0;transition:opacity .55s ease}body.ready #crm{opacity:1}.loader{position:fixed;inset:0;z-index:2;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#202e70 0,#141d50 42%,#0b1131 100%);transition:opacity .7s ease,visibility .7s ease}.ready .loader{opacity:0;visibility:hidden;pointer-events:none}.loader:before,.loader:after{content:"";position:absolute;width:min(90vw,780px);aspect-ratio:1;border:1px solid #8797ff18;border-radius:50%;transform:rotateX(72deg) rotateZ(-20deg);box-shadow:0 0 90px #6c78ff12 inset}.loader:after{width:min(65vw,550px);transform:rotateX(72deg) rotateZ(38deg);border-color:#b9a2ff20}.scene{position:relative;width:210px;height:210px;perspective:700px;display:grid;place-items:center;animation:float 4s ease-in-out infinite}.planet{position:absolute;width:112px;height:112px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#a1cbff 0,#637cff 20%,#4750c5 49%,#292e79 76%,#141946 100%);box-shadow:inset -17px -19px 30px #090f36aa,inset 8px 7px 17px #e0edff73,0 0 42px #6578ff80,0 0 100px #5965ff42;transform:translateZ(28px)}.ring{position:absolute;width:192px;height:70px;border:2px solid transparent;border-top-color:#b7c2ff;border-bottom-color:#778affad;border-radius:50%;transform:rotate(-28deg) rotateX(66deg);filter:drop-shadow(0 0 7px #8792ff);animation:orbit 3.2s linear infinite}.ring.two{width:156px;height:58px;transform:rotate(58deg) rotateX(70deg);animation-duration:4.7s;border-top-color:#d6b7ff;border-bottom-color:#8870ff80}.satellite{position:absolute;width:12px;height:12px;border-radius:50%;background:#eef3ff;box-shadow:0 0 15px 4px #8597ff;top:43px;right:26px;animation:orbit 3.2s linear infinite}.copy{position:absolute;top:calc(50% + 144px);left:20px;right:20px;text-align:center;color:#fff}.title{font-size:clamp(22px,4vw,30px);font-weight:680;letter-spacing:-.04em}.subtitle{margin-top:10px;color:#bfcaff;font-size:14px;letter-spacing:.02em}.dots:after{content:"";display:inline-block;width:20px;text-align:left;animation:dots 1.4s steps(4,end) infinite}@keyframes orbit{to{transform:rotate(332deg) rotateX(66deg)}}@keyframes float{50%{transform:translateY(-8px)}}@keyframes dots{0%{content:""}25%{content:"."}50%{content:".."}75%,100%{content:"..."}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style></head>
+<body><main><iframe id="crm" title="Орбита CRM" allow="clipboard-read; clipboard-write"></iframe></main><div class="loader" id="loader" role="status" aria-live="polite"><div class="scene" aria-hidden="true"><div class="planet"></div><div class="ring"></div><div class="ring two"></div><div class="satellite"></div></div><div class="copy"><div class="title">Орбита CRM</div><div class="subtitle dots">Подготавливаем рабочее пространство</div></div></div>
 <script>
-const page=new URLSearchParams(location.search).get("page");
-const path=["apply","social","requests"].includes(page)?page:"";
-document.getElementById("crm").src="https://orbita-crm-s1l9qw.lastfrond512.chatgpt.site/"+path+"?embed=1";
-</script>
-</body>
-</html>
+const page=new URLSearchParams(location.search).get("page"),path=["apply","social","requests"].includes(page)?page:"",frame=document.getElementById("crm");frame.addEventListener("load",()=>document.body.classList.add("ready"),{once:true});frame.src="https://orbita-crm-s1l9qw.lastfrond512.chatgpt.site/"+path+"?embed=1";
+</script></body></html>
