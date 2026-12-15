@@ -1,0 +1,4 @@
+# Operate
+A light Russian workspace. Inter with tabular currency values, deep graphite headings, cool white cards, cobalt selection and actions. Thin orbital linework identifies the workspace. Sales stages use a segmented progress circle and color. The board and compact table share filters. Support keyboard use, touch and reduced motion.
+The social discovery route at /social uses an indigo orbital search banner with selectable network icons. Clearly separate mentions and profiles, monitored results and accepted CRM contacts. The default query is a live example and is never auto-saved.
+Customer requests have their own route /requests. The inbox separates new, accepted, and archived requests. Place manual entry beside the inbox and offer a focused customer view at /apply on the same public Site.
