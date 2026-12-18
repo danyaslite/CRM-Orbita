@@ -24,7 +24,7 @@ export function Orbit() {
           cy="21"
           rx="18.2"
           ry="12.2"
-          stroke="#435aff"
+          stroke="#c1cbd4"
           strokeWidth="6.1"
         />
         <ellipse
@@ -32,10 +32,10 @@ export function Orbit() {
           cy="21"
           rx="12.6"
           ry="17.8"
-          stroke="#435aff"
+          stroke="#c1cbd4"
           strokeWidth="3.3"
         />
-        <circle cx="21" cy="21" r="4.3" fill="#435aff" />
+        <circle cx="21" cy="21" r="4.3" fill="#c1cbd4" />
       </g>
     </svg>
   );
@@ -50,8 +50,8 @@ export function Wave() {
     >
       <defs>
         <linearGradient id="wave">
-          <stop stopColor="#5181ff" />
-          <stop offset="1" stopColor="#895bff" />
+          <stop stopColor="#83cdb9" />
+          <stop offset="1" stopColor="#8ad0bd" />
         </linearGradient>
       </defs>
       {Array.from({ length: 34 }, (_, i) => (
@@ -144,7 +144,7 @@ export function Avatar({ user, size = 28 }) {
     <img
       alt={user.name}
       title={user.name}
-      src={"/" + user.photo + ".jpg"}
+      src={(document.querySelector('meta[name="static-preview"]') ? "./" : "/") + user.photo + ".jpg"}
       width={size}
       height={size}
       className="ava"
@@ -176,7 +176,7 @@ const history = [
   [0.65, 0.85, 1.42, 1.19, 1.3, 1.8, 1.62, 1.27, 1.67, 1.95, 1.84],
 ];
 export const metrics = ["Всего сделок", "Сумма сделок", "Конверсия", "Выручка"];
-const colors = ["#4470ff", "#9060ff", "#f99b21", "#12b688"];
+const colors = ["#a9b8c5", "#8399ab", "#a4a9b4", "#9eb8ad"];
 function Chart({ v, i, mini }) {
   const color = colors[i],
     id = "fill" + i + mini,

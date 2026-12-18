@@ -92,7 +92,7 @@ async function service(req, db, reply) {
     });
   }
   const users = await db
-    .prepare("SELECT owner FROM radar WHERE owner <> ? LIMIT 2")
+    .prepare("SELECT owner FROM radar WHERE owner <> ? AND owner NOT LIKE 'mail:%' AND owner NOT LIKE 'site:%' LIMIT 2")
     .bind(key)
     .all();
   // Private workspace starter. Only initial setup can create it. Never recreate a removed search.
@@ -133,7 +133,7 @@ export async function radar(req, db, owner, path, reply) {
   if (!owner || owner === "@service") return reply({}, 401);
   if (req.method === "GET") {
     let data = await get(db, owner);
-    if (data.rev === 0 && owner !== "@starter") {
+    if (data.rev === 0 && owner !== "@starter" && !owner.includes(":")) {
       // Claim only the public example, never any other visitor's saved data.
       const claimed = await db
         .prepare("UPDATE OR IGNORE radar SET owner=? WHERE owner=?")

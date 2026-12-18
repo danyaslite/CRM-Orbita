@@ -15,9 +15,13 @@ import {
   FileText,
   Clock3,
 } from "lucide-react";
-import { formOrigin, topics } from "./intake.js";
+import { formOrigin as original, topics } from "./intake.js";
+const code=document.querySelector('meta[name="form-code"]')?.content;
+export const formOrigin=code?window.location.origin+"/apply?form="+encodeURIComponent(code):original;
 import { uid, date } from "./data.js";
+import {demo,demoInbox} from "./demo.js";
 async function request(data) {
+  if(demo)return demoInbox(data);
   const res = await fetch("/api/intake", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -77,6 +81,7 @@ export function useRequests(page) {
   }
   useEffect(() => {
     load();
+    if(demo)return;
     const handle = setInterval(
       () => {
         if (!document.hidden && pages.current === 1) load();
@@ -187,6 +192,7 @@ function RequestForm({ inbox, msg, clear }) {
         />
       </label>
       {error && <div role="alert">{error}</div>}
+      <label style={{display:"flex",gap:10,alignItems:"start"}}><input type="checkbox" style={{width:18,height:18,flexShrink:0}} required name="basis" value="confirmed"/>У меня есть законное основание для внесения данных клиента</label>
       <button type="submit" className="primary" disabled={saving}>
         <Plus size={18} />
         {saving ? "Сохраняем…" : "Добавить заявку"}
@@ -252,9 +258,11 @@ export function Requests({ inbox, db, change, open, msg }) {
             ...(!found ? { clients: [c, ...clients] } : {}),
           },
           "Создана сделка · " + r.topic,
+          true,
+          r.id,
         )
       ) {
-        await inbox.status(r, "accepted");
+        await inbox.choose("accepted");
         ask("");
       }
     } finally {
@@ -278,11 +286,11 @@ export function Requests({ inbox, db, change, open, msg }) {
         <div className="grow">
           <h1>Заявки</h1>
           <p>
-            Ссылка и QR-код открывают форму для тех, у кого есть доступ к CRM.
+            {demo?"Откройте пример заявки и создайте из неё сделку. В деморежиме используйте вымышленные контакты.":"По ссылке и QR-коду клиенты могут оставить заявку без входа."}
           </p>
         </div>
-        <div className="intake-actions">
-          <a className="outline" href="/apply" target="_blank" rel="noreferrer">
+        {!demo && <div className="intake-actions">
+          <a className="outline" href={formOrigin} target="_blank" rel="noreferrer">
             Вид для клиента <ExternalLink size={16} />
           </a>
           <button
@@ -297,7 +305,7 @@ export function Requests({ inbox, db, change, open, msg }) {
             <Copy size={17} />
             Копировать ссылку
           </button>
-        </div>
+        </div>}
       </div>
       {manual && (
         <input
@@ -355,14 +363,14 @@ export function Requests({ inbox, db, change, open, msg }) {
                     {new Date(r.created).toLocaleString("ru")} · №{" "}
                     {r.id.slice(0, 8).toUpperCase()}{" "}
                     <span className="request-source">
-                      {r.source === "form" ? "Форма клиента" : "Вручную"}
+                      {r.source === "privacy" ? "Персональные данные" : r.source === "form" ? "Форма клиента" : "Вручную"}
                     </span>
                   </div>
                   <h2>{r.topic}</h2>
                   <strong>{r.name}</strong>{" "}
                   <a
                     className="link"
-                    href={target}
+                    href={demo?undefined:target}
                     rel="noreferrer"
                     target="_blank"
                   >
@@ -370,7 +378,11 @@ export function Requests({ inbox, db, change, open, msg }) {
                   </a>
                   {r.message && <p>{r.message}</p>}
                   <div className="intake-actions">
-                    {d ? (
+                    {r.source === "privacy" ? (
+                      <button className="outline" onClick={()=>inbox.status(r,tab==="archived"?"new":"archived")}>
+                        {tab==="archived"?"Вернуть в новые":"В архив после обработки"}
+                      </button>
+                    ) : d ? (
                       <button
                         className="outline"
                         onClick={() => open({ type: "deal", item: d })}

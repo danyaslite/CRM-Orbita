@@ -1,0 +1,164 @@
+/* Орбита · workspace design system */
+:root {
+  --ink:#25332f; --sub:#5d8177; --line:#e9e7e3; --blue:#5bad97;
+  --tint:#f2f5f4; --bg:#f8f7f6; --edge:16px;
+  --pad:clamp(22px,2.7vw,52px);
+  scrollbar-color:#c9d2ce transparent;
+}
+.app {--sidebar:clamp(218px,16.3vw,258px)}
+.app main {background:var(--bg); min-height:100dvh}
+.app .workspace {background:none; padding-top:25px}
+.app aside {
+  color:#e9eeec; background:linear-gradient(165deg,#243530 0%,#202f2b 58%,#192622 100%);
+  border-right:1px solid #30453f; padding-inline:16px;
+}
+.app .logo {color:#f3efe3; height:78px; min-height:78px; padding-left:8px; gap:11px}
+.app .logo b {font-weight:730; letter-spacing:-.06em}
+.app .logo svg {filter:brightness(1.7) saturate(.8)}
+.app aside nav {margin-top:11px; gap:4px}
+.app aside :is(nav,.fav) button {color:#c5d2cc; border-radius:11px; min-height:43px; font-weight:500}
+.app aside :is(nav,.fav) button:hover {background:#f3efe310;color:#f3efe3}
+.app aside nav button.selected,.app aside nav button.selected:hover {
+  color:#f3efe3; background:linear-gradient(100deg,#589887,#437265);
+  box-shadow:inset 3px 0 #ccdcd5,0 4px 12px #0f211c2e; font-weight:620
+}
+.app aside nav button.selected svg {color:#dfe6e3}
+.nav-caption {padding:8px 14px 5px;color:#9cb7b0;font-size:10px;font-weight:650;letter-spacing:.13em;text-transform:uppercase}
+.secondary-caption {border-top:1px solid #f3efe315;margin:12px 0 0;padding-top:16px}
+.app aside nav em {background:#f3efe316;color:#e2e9e6;border-radius:20px}
+.app .fav,.app .lower {border-color:#f3efe319}
+.app .fav h4 {color:#9cb7b0;letter-spacing:.12em}
+.app .spaceart {opacity:.55}
+.app .signout {color:#bac8c2}
+.app header {background:#f3efe3; height:68px; border-bottom:1px solid var(--line); gap:18px}
+.app header .search {background:#f6f8f7;border:1px solid #eeedea;border-radius:11px;padding:0 12px;min-height:38px;color:#577970}
+.app header .profile {color:var(--ink)}
+.app .workspace-crumb {display:flex;align-items:center;gap:8px;color:#689085;font-size:12px;margin-bottom:12px;font-weight:500}
+.app .workspace-crumb b {color:#4f6e65;font-weight:600}
+.app .title {margin-bottom:20px}
+.app .title h1 {font-size:clamp(30px,2.9vw,44px);font-weight:700;letter-spacing:-.065em;line-height:1.12}
+.app .primary {background:linear-gradient(115deg,#68baa4,#4d9c87);color:#f3efe3;box-shadow:0 4px 10px #569b8830;border:1px solid #5ba994}
+.app .primary:hover {background:#499681}
+.app .outline,.app .switch {border-color:#e5e2dd}
+.app .switch .sel {background:#f2f5f4;color:#4a9883}
+.app .switch .sel svg {color:#4a9883}
+.sales-pulse {
+  position:relative; isolation:isolate; display:flex; align-items:center; gap:25px;
+  min-height:158px; overflow:hidden; padding:22px 26px; border-radius:19px;
+  color:#f3efe3; margin-bottom:18px;
+  background:radial-gradient(ellipse at 86% 30%,#437164 0%,transparent 42%),linear-gradient(110deg,#243530,#2e4740 62%,#253933);
+  border:1px solid #3f5851; box-shadow:0 8px 22px #293d3819
+}
+.sales-pulse:before {content:"";position:absolute;inset:0;z-index:-1;opacity:.22;background-image:radial-gradient(#dde5e1 1px,transparent 1px);background-size:18px 18px;mask-image:linear-gradient(90deg,transparent 30%,black 90%)}
+.pulse-copy,.pulse-actions {position:relative;z-index:1}
+.pulse-kicker {display:flex;align-items:center;gap:8px;color:#cfded8;font-size:10px;letter-spacing:.16em;font-weight:700}
+.pulse-light {width:7px;height:7px;background:#6be0c1;border-radius:50%;box-shadow:0 0 10px #6be0c177}
+.sales-pulse h2 {font-size:20px;letter-spacing:-.045em;margin:5px 0 4px;color:#e8eeeb;font-weight:550}
+.pulse-numbers {display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.pulse-numbers strong {font-size:clamp(24px,2.4vw,36px);letter-spacing:-.06em;line-height:1.2;font-weight:690}
+.pulse-numbers span {font-size:12px;color:#c4d4cd}
+.pulse-actions {display:flex;gap:8px;align-self:flex-end;margin-bottom:2px;flex-wrap:wrap}
+.pulse-actions button {color:#f3f6f5;background:#f3efe313;border:1px solid #f3efe329;padding:8px 11px;border-radius:9px;font-size:12px;min-height:36px}
+.pulse-actions button:hover {background:#f3efe325}
+.pulse-actions b {color:#a4f0dc}
+.insight-art {position:absolute;right:0;top:0;width:clamp(190px,29%,400px);height:100%;z-index:0;pointer-events:none}
+.app .stats {gap:14px}
+.app .stat,.app .panel,.app .card {background:#f3efe3;border:1px solid #e8e6e2;box-shadow:0 3px 9px #28413a08}
+.app .stat {padding:16px 18px 14px;border-radius:15px;min-height:118px}
+.app .stat:nth-child(1){border-top:3px solid #79c3af}
+.app .stat:nth-child(2){border-top:3px solid #52a99d}
+.app .stat:nth-child(3){border-top:3px solid #d5a160}
+.app .stat:nth-child(4){border-top:3px solid #85b1a5}
+.app .stat-label {color:#5b7e74;font-size:13px;font-weight:560}
+.app .stat b {color:var(--ink);font-weight:700;letter-spacing:-.055em}
+.app .trend {background:#e5f4ed;color:#267858;border-radius:20px}
+.app .toolbar {margin:24px 0 18px}
+.app .lane {background:#f2f1ee;border:1px solid #e7e5e0;padding:12px;border-radius:16px}
+.app .lanehead {padding:2px 2px 10px;border-bottom:1px solid #dbe3e0;margin-bottom:12px}
+.app .lanehead b {color:#30423d;font-size:14px;font-weight:670}
+.app .lanehead > span {color:#61867c;font-size:12px;margin-top:5px}
+.app .counter {background:#dfe6e3;color:#4f6e65;border-radius:20px}
+.app .card {border-radius:13px;padding:14px 13px 12px;margin-bottom:10px}
+.app .card:hover,.app .stat:hover {border-color:#b9cfc6;box-shadow:0 5px 16px #2d524815}
+.app .cardtop h3 {font-weight:670;color:#263732}
+.app .cardtop .grow > span {color:#658b81}
+.app .price strong {font-size:18px;font-weight:700;letter-spacing:-.045em}
+.app .cardbottom {border-color:#f0efed}
+.app .addcard {border:1px dashed #c7d3ce;color:#5d8077;border-radius:11px}
+.app .addcard:hover {background:#e7edea}
+.app .panel,.app .tablebox {border-radius:16px}
+.app .legal-links {color:#62887e}
+.insight-panel {display:grid;gap:12px}
+.insight-panel h2 {font-size:25px;letter-spacing:-.05em}
+.insight-panel p {margin:0 0 5px}
+.insight-icon {display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:#f2f5f4;color:#56a38e}
+.forecast-total {display:grid;gap:4px;background:#f3f6f5;border:1px solid #e4eae7;border-radius:13px;padding:16px;color:#3e665b}
+.forecast-total strong {font-size:27px;letter-spacing:-.05em}
+.forecast-total span,.forecast-row small {font-size:13px;color:#5b7e74}
+.forecast-row {display:grid;gap:5px;padding:10px 0;border-bottom:1px solid var(--line)}
+.forecast-stage {justify-content:flex-start;color:#559b88;font-weight:650}
+.forecast-row label {display:flex;align-items:center;gap:12px}
+.forecast-row input {width:100%;accent-color:#5bad97}
+.attention-row {display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.attention-row span {display:grid;gap:3px;flex:1}
+.attention-row small {color:#60847a}
+.attention-row strong {white-space:nowrap}
+.app .demo-caption {background:linear-gradient(110deg,#293d37,#4d7f71)}
+.app .demo-caption a {color:#458372}
+@media(min-width:1181px) {
+  .app .board:not(.single) {gap:12px}
+  .app .lane {padding:10px}
+}
+@media(max-width:1180px) and (min-width:761px) {
+  .app:not(.narrow) {--sidebar:74px}
+  .app:not(.narrow) .nav-caption,.app.narrow .nav-caption {display:none}
+}
+@media(max-width:760px) {
+  :root {--pad:16px}
+  .app {--sidebar:226px}
+  .app aside {padding-inline:15px}
+  .app header {height:60px;gap:10px}
+  .app .workspace {padding-top:17px}
+  .app .workspace-crumb {margin-bottom:9px}
+  .app .title h1 {font-size:28px}
+  .sales-pulse {padding:16px;min-height:142px;display:block;margin-bottom:12px}
+  .pulse-copy {max-width:76%}
+  .pulse-numbers {gap:2px 6px}
+  .pulse-numbers strong {font-size:24px}
+  .pulse-numbers span {font-size:11px}
+  .pulse-actions {margin-top:12px;gap:6px}
+  .pulse-actions button {min-height:36px;padding:6px 9px}
+  .insight-art {width:37%;height:77px;top:5px;right:-6px}
+  .app .stats {gap:9px}
+  .app .stat {min-height:100px;padding:10px 11px}
+  .app .stat-label {font-size:12px}
+  .app .stat b {font-size:20px}
+  .app .lane {padding:10px}
+  .app .dock {background:#f3efe3}
+  .app .dock [aria-current] {color:#4d9a85;background:#f2f5f4}
+}
+.view-form {display:grid;gap:12px}
+.view-form label {display:grid;gap:6px;color:var(--sub);font-size:14px}
+.view-form input {width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;background:#f3efe3}
+.saved-view {display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:10px 0}
+.saved-view button:first-child {justify-content:flex-start;flex:1}
+/* Shared workspace surfaces */
+.app header {box-shadow:0 2px 12px #24353006}
+.app header .search:hover {border-color:#c8dad2;color:#4a9883}
+.app .title .primary {border-radius:11px;min-height:42px}
+.app .lane {background:linear-gradient(180deg,#f3f2ef,#f4f3f1)}
+.app .lane:nth-child(1) {border-top:3px solid #86c8b6}
+.app .lane:nth-child(2) {border-top:3px solid #d5a160}
+.app .lane:nth-child(3) {border-top:3px solid #8dbfb1}
+.app .lane:nth-child(4) {border-top:3px solid #58a997}
+.app .card {transition:transform .18s,box-shadow .18s,border-color .18s}
+.app .card:hover {transform:translateY(-2px);box-shadow:0 8px 18px #2c484117}
+.app .panel h2 {letter-spacing:-.045em}
+.app .outline:hover {border-color:#b3cbc1}
+.app .icon:hover {background:#eff3f1;color:#4c9480}
+.app dialog {border:1px solid #e1e8e5;box-shadow:0 20px 70px #19282432}
+.app :is(button,a,input,select,textarea):focus-visible {outline:3px solid #8dd2bf;outline-offset:3px}
+.app .legal-links {font-size:12px!important;border-top:1px solid #e8e6e2;margin-top:22px}
+@media (prefers-reduced-motion:reduce) {
+  .app .card:hover {transform:none}
+}

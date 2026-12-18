@@ -1,4 +1,13 @@
-import { Requests, useRequests } from "./requests.jsx";
+import { SalesPulse, ForecastPanel, AttentionPanel, SavedViews } from "./sales-insights.jsx";
+import { Requests, useRequests, formOrigin } from "./requests.jsx";
+import QRCode from "qrcode";
+function FormCode(){
+  const [image,setImage]=state("");
+  effect(()=>{QRCode.toDataURL(formOrigin,{width:640,margin:4}).then(setImage)},[]);
+  return <div className="qr-card"><h2>QR-код формы</h2><p>Клиент может отправить заявку без входа.</p>
+    {image && <><img width={264} height={264} src={image} alt="QR-код формы"/>
+    <a className="primary" href={image} download="orbita-qr.png"><Download/>Скачать PNG</a></>}</div>;
+}
 import { activityIndex, overdue, updateActivity } from "./activity.js";
 import { QuickFilters, NextTask, Rules, Timeline } from "./activity.jsx";
 import { Social, useRadar } from "./social.jsx";
@@ -65,7 +74,6 @@ import {
 } from "./data";
 import {
   Orbit,
-  Wave,
   Brand,
   Avatar,
   Stage,
@@ -114,10 +122,12 @@ const get = async () => {
   if (!r.ok) throw Error();
   return r.json();
 };
+const staticPreview=!!document.querySelector('meta[name="static-preview"]');
+const guest=!!document.querySelector('meta[name="guest"]');
 function App() {
   const radar = useRadar();
   const route = () =>
-    window.location.pathname === "/requests" ? 7 : socialPage() ? 6 : 1;
+    guest ? (staticPreview && window.location.hash==="#social"?6:staticPreview && window.location.hash==="#requests"?7:1) : window.location.pathname === "/requests" ? 7 : socialPage() ? 6 : 1;
   const socialPage = () =>
     window.location.pathname === "/social" ||
     window.location.hash === "#social";
@@ -171,7 +181,9 @@ function App() {
     return () => window.removeEventListener("popstate", navigate);
   }, []);
   function go(n) {
-    if (n !== page && (n >= 6 || page >= 6))
+    Mobile(false);
+    if(guest) window.history.replaceState({page:n},"",staticPreview ? window.location.pathname+(n===6?"#social":n===7?"#requests":"") : window.location.href);
+    else if (n !== page && (n >= 6 || page >= 6))
       window.history.pushState(
         { page: n },
         "",
@@ -191,7 +203,9 @@ function App() {
     get()
       .then(({ data, rev: r }) => {
         rev.current = r;
-        set(data || seed());
+        if(!data && document.querySelector('meta[name="form-code"]')){
+          set({...seed(),clients:[],deals:[],tasks:[],users:[{name:"Мой профиль",photo:12}],demo:false});
+        }else set(data ? { ...data, trash: data.trash || [] } : seed());
         fail("");
       })
       .catch(() =>
@@ -200,7 +214,8 @@ function App() {
         ),
       );
   effect(() => {
-    load();
+    if(guest) set(seed());
+    else load();
     const hot = (e) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
@@ -218,7 +233,7 @@ function App() {
       if (!modal.history) dialog.current.querySelector("[data-focus]")?.focus();
     }
   }, [modal]);
-  async function change(changes, message, close = true) {
+  async function change(changes, message, close = true, requestId = null) {
     if (lock.current) return false;
     lock.current = true;
     B(true);
@@ -233,10 +248,18 @@ function App() {
         [{ text: message, at: Date.now() }, ...db.events].slice(0, 100),
     };
     try {
-      let r = await fetch("/api/data", {
-        method: "PUT",
+      if(guest){
+        set(next);
+        if(close) open(null);
+        msg(message);
+        return true;
+      }
+      let r = await fetch(requestId ? "/api/intake" : "/api/data", {
+        method: requestId ? "POST" : "PUT",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ rev: rev.current, data: next }),
+        body: JSON.stringify(requestId
+          ? { action: "accept", id: requestId, rev: rev.current, workspace: next }
+          : { rev: rev.current, data: next }),
       });
       if (r.status === 409) {
         await load();
@@ -297,7 +320,7 @@ function App() {
       (!filter.tag || d.tag === filter.tag) &&
       (!filter.min || d.amount >= +filter.min) &&
       (!filter.period || d.created >= date(1 - filter.period)) &&
-      match(filter.q, d.name, client(d.client)?.name),
+      match(filter.q, d.name, client(d.client)?.name, d.lossReason),
   );
   const fits = (d, mode) =>
     d.stage < 3 &&
@@ -341,6 +364,10 @@ function App() {
   function move(d, stage) {
     D(null);
     O(null);
+    if (d && stage === 4) {
+      edit("deal", { ...d, stage: 4 });
+      return;
+    }
     if (d && d.stage !== stage)
       change(
         {
@@ -401,7 +428,7 @@ function App() {
         clients.some(
           (c) =>
             c.socialId === modal.fields.socialId ||
-            c.socialUrl === modal.fields.socialUrl,
+            (modal.fields.socialUrl && c.socialUrl === modal.fields.socialUrl),
         )
       )
         return fail("Этот источник уже добавлен в CRM.");
@@ -412,6 +439,10 @@ function App() {
     if (type === "deal") {
       obj.amount = +obj.amount;
       obj.stage = +obj.stage;
+      if (obj.stage === 4 && !fields.lossReason)
+        return fail("Выберите причину отказа.");
+      if (obj.stage === 4) obj.lossReason = fields.lossReason;
+      else delete obj.lossReason;
       obj.created = obj.created || date();
       let c = clients.find(
         (c) => c.name.toLowerCase() === fields.company.toLowerCase(),
@@ -475,11 +506,10 @@ function App() {
     if (kind === "client" && deals.some((d) => d.client === item.id))
       return fail("Сначала перенесите сделки этого клиента или удалите их.");
     const key = kind + "s",
-      patch = { [key]: db[key].filter((x) => x.id !== item.id) };
-    if (kind === "deal")
-      patch.tasks = tasks.map((t) =>
-        t.deal === item.id ? { ...t, deal: "" } : t,
-      );
+      patch = {
+        [key]: db[key].filter((x) => x.id !== item.id),
+        trash: [...(db.trash || []), { id: uid(), kind, item, deletedAt: Date.now() }].slice(-200),
+      };
     change(patch, "Удалено · " + item.name);
   }
   function exportFile(kind) {
@@ -728,9 +758,14 @@ function App() {
       </button>
     );
   }
+  function pulse() {
+    return <SalesPulse deals={deals} tasks={tasks} weights={db.forecastWeights} today={date()}
+      onForecast={()=>open({type:"forecast"})} onAttention={()=>open({type:"attention"})}/>;
+  }
   function pipeline() {
     return (
       <>
+        {pulse()}
         <Stats ds={filtered} demo={db.demo && !active} open={open} />
         <div className="toolbar">
           <div className="switch">
@@ -774,6 +809,8 @@ function App() {
             <span className="optional">Фильтры</span>
             {detailed || ""}
           </button>
+          <button className="outline saved-trigger" title="Сохранённые представления"
+            onClick={()=>open({type:"views"})}><Bookmark/><span className="optional">Виды</span></button>
           <button
             className="outline more"
             title="Другие действия"
@@ -820,11 +857,11 @@ function App() {
                     style={{
                       "--tone-bg": tone[i] + "20",
                       "--tone-ink": [
-                        "#2453ba",
-                        "#985008",
-                        "#7541bd",
-                        "#097751",
-                        "#ac3047",
+                        "#3e6770",
+                        "#89642e",
+                        "#336b5d",
+                        "#23684d",
+                        "#973f48",
                       ][i],
                     }}
                   >
@@ -961,7 +998,7 @@ function App() {
                     <i>
                       <em
                         style={{
-                          background: i ? "#5366ff" : tone[k],
+                          background: i ? "#398374" : tone[k],
                           width:
                             (100 * sum(ds)) /
                               Math.max(
@@ -981,6 +1018,17 @@ function App() {
               })}
             </div>
           ))}
+          <div className="panel">
+            <h2>Причины отказа</h2>
+            {Object.entries(deals.filter((d) => d.stage === 4 && d.lossReason).reduce((out, d) => {
+              out[d.lossReason] = (out[d.lossReason] || 0) + 1;
+              return out;
+            }, {})).map(([reason, count]) => <button className="bar" key={reason} onClick={() => {
+              F({ ...base, stage: "4", q: reason });
+              go(1);
+            }}><span>{reason} · {count}</span></button>)}
+            {!deals.some((d) => d.stage === 4 && d.lossReason) && <p>Причины появятся после фиксации отказов.</p>}
+          </div>
         </div>
       </>
     );
@@ -994,14 +1042,15 @@ function App() {
     if (page === 0)
       return (
         <>
+          {pulse()}
           <Stats ds={deals} demo={db.demo} open={open} />
           <div className="reports">
             <div className="panel">
-              <h2>Ближайшие задачи</h2>
-              {tasklist(pending.slice(0, 5))}
-              <button className="link" onClick={() => go(3)}>
-                Все задачи
-              </button>
+              <h2>Мой день</h2>
+              <p>{urgent.length} задач просрочено или на сегодня · {counts.empty} сделок без следующего шага</p>
+              {tasklist(urgent.slice(0, 5))}
+              {deals.filter((d) => fits(d, "empty")).slice(0, 4).map(dealrow)}
+              <button className="link" onClick={() => go(3)}>Все задачи и сделки</button>
             </div>
             <div className="panel">
               <h2>Последние сделки</h2>
@@ -1114,6 +1163,19 @@ function App() {
         {busy ? "Сохранение…" : s}
       </button>
     );
+    if (type === "views") return <SavedViews views={db.savedViews || []} filter={filter} busy={busy}
+      save={async (name,done)=>{
+        const views=db.savedViews || [];
+        if(views.length>=30) return fail("Можно сохранить до 30 представлений.");
+        if(await change({savedViews:[...views,{id:uid(),name,filter:{...filter}}]},"Представление сохранено",false)) done();
+      }}
+      apply={value=>{F({...base,...Object.fromEntries(Object.keys(base).map(k=>[k,typeof value?.[k]==="string"?value[k]:""]))});go(1);msg("Представление открыто")}}
+      remove={id=>change({savedViews:(db.savedViews || []).filter(v=>v.id!==id)},"Представление удалено",false)}/>;
+    if (type === "forecast") return <ForecastPanel deals={deals} weights={db.forecastWeights}
+      stages={stages} busy={busy} save={forecastWeights=>change({forecastWeights},"Вероятности прогноза сохранены")}
+      onStage={stage=>{F({...base,stage:String(stage)});go(1)}}/>;
+    if (type === "attention") return <AttentionPanel deals={deals} tasks={tasks} today={date()}
+      client={client} onDeal={item=>open({type:"deal",item})}/>;
     if (type === "rules")
       return (
         <Rules
@@ -1123,20 +1185,24 @@ function App() {
           save={(rules) => change({ rules }, "Правила сохранены")}
         />
       );
+    if((type==="login" || type==="register") && staticPreview) return <><h2>{type==="login"?"Вход":"Регистрация"}</h2><p>Это публичная демонстрация. Для личных аккаунтов и сохранения данных подключите сервер из репозитория.</p><button className="outline" onClick={()=>open(null)}>Продолжить демо</button></>;
+    if(type==="login" || type==="register") return <iframe className="account-frame" title="Вход и регистрация" src={type==="register"?"/register?panel=1":"/login?panel=1"}/>;
+    if (type === "qr")
+      if(document.querySelector('meta[name="form-code"]')) return <FormCode/>;
     if (type === "qr")
       return (
         <div className="qr-card">
           <h2>QR-код формы</h2>
-          <p>Код открывает форму на этом сайте. Для отправки нужен доступ к CRM.</p>
+          <p>Клиент может отправить заявку без входа.</p>
           <img
             width={264}
             height={264}
-            src="/request-code.png?v=2"
+            src="/request-code.png?v=3"
             alt="QR-код страницы подачи заявки"
           />
           <a
             className="primary"
-            href="/request-code.png?v=2"
+            href="/request-code.png?v=3"
             download="orbita-qr.png"
           >
             <Download />
@@ -1357,6 +1423,8 @@ function App() {
       return (
         <form onSubmit={save}>
           <h2>Настройки</h2>
+          {!guest && <a className="outline" href="/my-data" target="_top">Мои данные и удаление аккаунта</a>}
+          <p><a href="/privacy" target="_blank" rel="noopener">Политика обработки данных</a> · <a href="/rights" target="_blank" rel="noopener">Отозвать согласие или запросить удаление</a></p>
           {input("name", "Название воронки", {
             required: true,
             defaultValue: db.pipeline,
@@ -1410,6 +1478,7 @@ function App() {
               () => open({ type: "delete", kind: "examples" }),
               "late",
             )}
+          <button type="button" className="outline" onClick={() => open({ type: "trash" })}>Корзина · {db.trash?.length || 0}</button>
           <footer>{submit()}</footer>
         </form>
       );
@@ -1424,7 +1493,7 @@ function App() {
                 item.name +
                 "»? " +
                 (modal.kind === "deal"
-                  ? "Связанные задачи останутся без сделки."
+                  ? "Связанные задачи сохранят связь, сделку можно будет восстановить из корзины."
                   : "")}
           </p>
           <footer>
@@ -1437,6 +1506,19 @@ function App() {
           </footer>
         </>
       );
+    if (type === "trash")
+      return <>
+        <h2>Корзина</h2>
+        {!db.trash?.length && <p>Корзина пуста.</p>}
+        {db.trash?.slice().reverse().map((entry) => <div className="line" key={entry.id}>
+          <div className="grow"><b>{entry.item.name}</b><br/><small>{types[entry.kind]} · {new Date(entry.deletedAt).toLocaleDateString("ru")}</small></div>
+          <button className="outline" onClick={() => {
+            const key = entry.kind + "s";
+            change({ [key]: [entry.item, ...db[key]], trash: db.trash.filter((x) => x.id !== entry.id) }, "Восстановлено · " + entry.item.name, false);
+          }}>Восстановить</button>
+          <button className="icon" title="Удалить навсегда" onClick={() => change({ trash: db.trash.filter((x) => x.id !== entry.id) }, "Удалено навсегда", false)}><Trash2 size={16}/></button>
+        </div>)}
+      </>;
     if (type === "alerts")
       return (
         <>
@@ -1595,8 +1677,18 @@ function App() {
                     required: true,
                     placeholder: "0",
                   })}
-                  {selectField("stage", "Этап", stages, v.stage ?? 0)}
+                  <label>Этап<select name="stage" defaultValue={v.stage ?? 0} onChange={(e) => {
+                    const reason = e.target.form.querySelector("[data-loss-reason]");
+                    reason.hidden = e.target.value !== "4";
+                    reason.querySelector("select").required = e.target.value === "4";
+                  }}>{stages.map((s, i) => <option key={i} value={i}>{s}</option>)}</select></label>
                 </div>
+                <label data-loss-reason hidden={String(v.stage) !== "4"}>Причина отказа
+                  <select name="lossReason" defaultValue={v.lossReason || ""} required={String(v.stage) === "4"}>
+                    <option value="">Выберите причину</option>
+                    {["Цена", "Сроки", "Нет потребности", "Выбран конкурент", "Не вышли на связь", "Другое"].map((r) => <option key={r}>{r}</option>)}
+                  </select>
+                </label>
                 {tag(v.tag || "", "Без категории")}
               </>
             )}
@@ -1613,6 +1705,7 @@ function App() {
               )}
             {type === "client" ? (
               <>
+                <p>Вносите только необходимые данные при наличии законного основания. <a href="/privacy" target="_blank" rel="noopener">Политика обработки данных</a></p>
                 {v.socialUrl && (
                   <a
                     href={v.socialUrl}
@@ -1733,9 +1826,11 @@ function App() {
           {pages.map((s, i) => {
             const Icon = nav[i];
             return (
+              <React.Fragment key={s}>
+              {i === 0 && <div className="nav-caption">Рабочая область</div>}
+              {i === 6 && <div className="nav-caption secondary-caption">Развитие</div>}
               <button
                 title={s}
-                key={s}
                 onClick={() => go(i)}
                 className={
                   (page === i ? "selected " : "") + (i === 6 ? "radar-nav" : "")
@@ -1752,6 +1847,7 @@ function App() {
                 {i === 7 && inbox.total > 0 && <em>{inbox.total}</em>}
                 {i === 3 && !!pending.length && <em>{pending.length}</em>}
               </button>
+              </React.Fragment>
             );
           })}
         </nav>
@@ -1776,10 +1872,11 @@ function App() {
             </button>
           )}
         </div>
-        <div className="spaceart">
-          <Wave />
-        </div>
         <nav className="lower">
+          {guest?<button onClick={()=>{Mobile(false);open({type:"login"})}}>Мой профиль</button>:<>
+          <a className="signout" href="/email/setup" target="_top">Пароль для входа</a>
+          <form action="/email/logout" method="post" target="_top"><button type="submit">Выйти из CRM</button></form>
+          </>}
           <button title="Настройки" onClick={() => open({ type: "settings" })}>
             <Settings />
             <span>Настройки</span>
@@ -1791,7 +1888,7 @@ function App() {
         </nav>
       </aside>
       <main>
-        <header>
+        <header className={guest?"guest-head":""}>
           <button
             className="icon desktop"
             title="Изменить ширину меню"
@@ -1827,17 +1924,25 @@ function App() {
           <i />
           <button
             className="profile"
-            onClick={() => open({ type: "settings" })}
+            aria-label={guest?"Профиль гостя":"Профиль"}
+            onClick={() => open({ type: guest?"login":"settings" })}
           >
             {ava(0, 35)}
             <div>
-              <b>{users[0].name}</b>
-              <small>Администратор</small>
+              <b>{guest?"Гость":users[0].name}</b>
+              <small>{guest?"Деморежим":"Администратор"}</small>
             </div>
             <ChevronDown size={16} />
           </button>
+          {guest&&<div className="auth-actions"><button onClick={()=>open({type:"login"})}>Вход</button><button className="primary" onClick={()=>open({type:"register"})}>Регистрация</button></div>}
         </header>
+        {guest&&<section className="demo-caption" aria-label="Демонстрация Орбиты">
+          <div><b>Демо Орбиты</b><span>Изменения видны до перезагрузки</span></div>
+          <button onClick={()=>go(7)}>Разобрать заявку</button>
+          <a href="/apply?offer=crm" target="_blank" rel="noopener">Узнать стоимость</a>
+        </section>}
         <div className="workspace" key={page}>
+          {page < 6 && <div className="workspace-crumb"><span>Рабочая область</span><ChevronRight size={14}/><b>{pages[page]}</b></div>}
           {page < 6 && (
             <div className="title">
               <h1>{pages[page]}</h1>
@@ -1876,8 +1981,22 @@ function App() {
           )}
           {error && !modal && <p role="alert">{error}</p>}
           {content()}
+          <div className="legal-links" style={{padding:"24px 0",fontSize:14,lineHeight:2}}>
+            {!guest && <><a href="/my-data" target="_top">Мои данные</a> · </>}
+            <a target="_blank" rel="noopener" href="/privacy">Конфиденциальность</a> · <a target="_blank" rel="noopener" href="/terms">Условия</a> · <a target="_blank" rel="noopener" href="/cookies">Cookie</a> · <a target="_blank" rel="noopener" href="/rights">Обращение</a>
+          </div>
         </div>
       </main>
+      {!mobile && !modal && <nav className="dock" aria-label="Быстрый доступ">
+        {[1,2,3,7,-1].map(n => {
+          const Icon = n < 0 ? Menu : nav[n];
+          return <button key={n} aria-current={page === n ? "page" : undefined}
+            onClick={() => n < 0 ? Mobile(true) : go(n)}>
+            <Icon />{n < 0 ? "Ещё" : pages[n]}
+            {n === 7 && inbox.total > 0 && <em>{inbox.total}</em>}
+          </button>
+        })}
+      </nav>}
       {modal && (
         <dialog
           key={modal.type + (modal.item?.id || "")}
@@ -1983,6 +2102,7 @@ function ImportPanel({ kind, db, stages, apply, busy }) {
   return (
     <>
       <h2>Импорт {client ? "клиентов" : "сделок"}</h2>
+      <p>Загружайте только записи, которые вправе обрабатывать. Проверьте состав файла и исключите лишние данные.</p>
       <p>
         {client
           ? "В первой строке укажите «Компания». Можно добавить столбцы «Контакт», «Телефон», «Почта» и «Заметки»."

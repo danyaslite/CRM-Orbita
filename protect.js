@@ -60,7 +60,7 @@ export async function protect(req,env,route,scripts){
   h.set("permissions-policy","camera=(), microphone=(), geolocation=(), payment=()");
   if(!h.has("content-security-policy")){
     const embedded=new URL(req.url).pathname==="/apply"||new URL(req.url).searchParams.get("embed")==="1";
-    h.set("content-security-policy",`default-src 'none'; script-src ${scripts}; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; frame-src 'self'; frame-ancestors 'self'${embedded?" https://danyaslite.github.io":""}; form-action 'self'; object-src 'none'; base-uri 'none'`);
+    h.set("content-security-policy",`default-src 'none'; script-src ${scripts}; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; frame-src 'self'; frame-ancestors 'self'; form-action 'self'; object-src 'none'; base-uri 'none'`);
   }
   if(req.method==="HEAD")return new Response(null,{status:res.status,headers:h});
   return res;

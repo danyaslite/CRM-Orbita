@@ -25,8 +25,11 @@ import {
   ShieldCheck,
   ArrowUpDown,
   ChevronRight,
+  Crosshair,
+  Sparkles,
+  ListFilter,
 } from "lucide-react";
-import { Network, Orbits } from "./social-art";
+import { Network } from "./social-art";
 import { networks, defaultChannels, normalize } from "./sources";
 const ids = Object.keys(networks);
 const initial = {
@@ -47,7 +50,9 @@ const format = (ms) =>
         minute: "2-digit",
       })
     : "Ещё не запускался";
+import {demo,demoRadar} from "./demo.js";
 async function api(action, extra = {}) {
+  if(demo)return demoRadar(action,extra);
   let response;
   try {
     response = await fetch(
@@ -99,6 +104,7 @@ export function useRadar() {
   }
   useEffect(() => {
     sync();
+    if(demo)return;
     const update = () => {
       if (!document.hidden && !lock.current) sync();
     };
@@ -157,7 +163,7 @@ function Lead({ item, client, add, dismiss, disabled }) {
           target="_blank"
         >
           {item.title}
-          <ExternalLink size={14} />
+          {!demo && <ExternalLink size={14} />}
         </a>
         {excerpt && <p className={full ? "expanded" : ""}>{excerpt}</p>}
         <div className="lead-extra">
@@ -214,7 +220,9 @@ export function Social({ radar, clients, open, msg }) {
     [limit, L] = useState(12),
     [remove, ask] = useState(null),
     [group, groupBy] = useState(""),
-    [sort, sortBy] = useState(false);
+    [sort, sortBy] = useState(false),
+    [resultQuery, setResultQuery] = useState(""),
+    [demandOnly, setDemandOnly] = useState(false);
   const queryField = useRef(null);
   const preset = niches.find(
     ([name, q]) => input.niche === name && input.q === q,
@@ -245,6 +253,8 @@ export function Social({ radar, clients, open, msg }) {
     T(t);
     S("");
     groupBy("");
+    setResultQuery("");
+    setDemandOnly(false);
     L(12);
     E("");
     ask(null);
@@ -286,7 +296,7 @@ export function Social({ radar, clients, open, msg }) {
       if (saved) {
         if (action === "save") {
           switchTab("watches");
-          msg("Мониторинг включён");
+          msg(demo?"Пример добавлен во входящие":"Мониторинг включён");
         }
         if (action === "remove") ask(null);
         if (action === "refresh") msg("Проверка завершена");
@@ -341,7 +351,11 @@ export function Social({ radar, clients, open, msg }) {
     tab === "inbox"
       ? inbox.filter((x) => !safeGroup || x.query === safeGroup)
       : run?.results || [];
-  const rows = raw.filter((x) => !source || x.source === source);
+  const rows = raw.filter((x) =>
+    (!source || x.source === source) &&
+    (!demandOnly || x.intent) &&
+    (!resultQuery.trim() || [x.title,x.text,x.author,x.query].join(" ").toLowerCase().includes(resultQuery.trim().toLowerCase()))
+  );
   if (sort) rows.sort((a, b) => b.at - a.at);
   const watching = store.watches.some((w) => {
     try {
@@ -357,65 +371,49 @@ export function Social({ radar, clients, open, msg }) {
   return (
     <div className="social">
       <section className="social-hero">
-        <Orbits />
-        <div className="search-layer">
+        <div className="radar-intro">
           <h1>Поиск клиентов</h1>
-          <p>Выберите нишу или введите до трёх поисковых фраз через запятую.</p>
+          <p>Находите сигналы спроса в публичных источниках и выбирайте, что перенести в CRM.</p>
+          <div className="radar-status"><Radio size={15}/> {running} активных запросов</div>
+        </div>
+      </section>
+      <section className="radar-console" aria-label="Настроить поиск">
+        <div className="console-title"><span className="console-icon"><Crosshair size={19}/></span>
+          <div><h2>Параметры поиска</h2><small>Запрос и публичные площадки</small></div>
+          <div className="spacer"/>
+          <div className="monitor-clock"><Clock3 size={15}/> {demo?"Демоданные":"По запросу"}</div>
+        </div>
+        <div className="console-fields">
           <div className="niche-row">
             <label htmlFor="niche">Ниша</label>
-            <select
-              id="niche"
-              value={preset?.[0] || ""}
-              disabled={!!busy}
-              onChange={(e) => chooseNiche(e.target.value)}
-            >
+            <select id="niche" value={preset?.[0] || ""} disabled={!!busy}
+              onChange={(e) => chooseNiche(e.target.value)}>
               <option value="">Своя ниша</option>
-              {niches.map(([name]) => (
-                <option key={name}>{name}</option>
-              ))}
+              {niches.map(([name]) => <option key={name}>{name}</option>)}
             </select>
-            <div className="monitor-clock">
-              <Clock3 size={15} /> Каждый час · UTC
-            </div>
           </div>
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              search();
-            }}
-            className="discovery"
-          >
-            <Search size={20} />
-            <input
-              aria-label="Запрос для поиска клиентов"
-              ref={queryField}
-              placeholder="Например, доставка, грузоперевозки"
-              required
-              maxLength={90}
-              minLength={2}
-              value={input.q}
-              onChange={(e) =>
-                update({ q: e.target.value, niche: preset ? "" : input.niche })
-              }
-            />
+          <form onSubmit={e=>{e.preventDefault();search();}} className="discovery">
+            <Search size={20}/>
+            <input aria-label="Запрос для поиска клиентов" ref={queryField}
+              placeholder="До трёх фраз через запятую" required maxLength={90} minLength={2}
+              value={input.q} onChange={e=>update({q:e.target.value,niche:preset?"":input.niche})}/>
             <button className="primary" disabled={!!busy}>
-              {busy === "search" ? <LoaderCircle className="spin" /> : "Найти"}
+              {busy==="search"?<LoaderCircle className="spin"/>:<><Search size={16}/> Найти</>}
             </button>
           </form>
-          <div className="networks">
-            {ids.map((id) => (
-              <button
-                key={id}
-                aria-pressed={input.sources.includes(id)}
-                onClick={() => toggle(id)}
-              >
-                <Network id={id} size={19} />
-                {networks[id]}
-                {input.sources.includes(id) && <Check size={14} />}
-              </button>
-            ))}
-          </div>
         </div>
+        <div className="source-heading"><b>Источники</b><span>Выбрано {input.sources.length} из {ids.length}</span>
+          <button className="link" disabled={!!busy} onClick={()=>update({sources:input.sources.length===ids.length?[]:ids,intent:false})}>
+            {input.sources.length===ids.length?"Снять выбор":"Выбрать все"}
+          </button>
+        </div>
+        <div className="networks">
+          {ids.map(id=><button key={id} aria-pressed={input.sources.includes(id)} onClick={()=>toggle(id)}>
+            <Network id={id} size={22}/>{networks[id]}
+            <span className="source-check">{input.sources.includes(id)&&<Check size={13}/>}</span>
+          </button>)}
+        </div>
+        {!demo && <p className="radar-privacy"><ShieldCheck size={15}/> Не вводите личные данные. Публикация контакта не означает согласия на рекламу.</p>}
       </section>
       <div className="radar-controls">
         <button
@@ -442,7 +440,7 @@ export function Social({ radar, clients, open, msg }) {
         <div className="spacer" />
         <button
           className="primary"
-          title="Проверять запрос автоматически и собирать новые совпадения"
+          title="Сохранить запрос и собрать совпадения"
           disabled={!!busy}
           onClick={() => (watching ? switchTab("watches") : apply("save"))}
         >
@@ -548,6 +546,10 @@ export function Social({ radar, clients, open, msg }) {
           )}
         </div>
       )}
+      <div className="radar-section-title">
+        <div><span className="section-eyebrow"><Sparkles size={14}/> РАБОЧАЯ ЛЕНТА</span>
+          <h2>Результаты и мониторинг</h2></div>
+      </div>
       <div className="radar-tabs">
         {[
           ["search", Search, "Результаты", run?.results.length],
@@ -579,8 +581,8 @@ export function Social({ radar, clients, open, msg }) {
           <div className="watch-intro">
             <h2>Сохранённые запросы</h2>
             <p>
-              Проверяем активные запросы в начале каждого часа по UTC, даже
-              когда CRM закрыта. Достаточно совпадения с одной из указанных
+              Нажмите «Проверить сейчас», чтобы обновить активные запросы.
+              Достаточно совпадения с одной из указанных
               фраз. Во «Входящих» хранятся 200 последних совпадений без
               повторов. В клиентскую базу попадают только выбранные вами записи.
             </p>
@@ -727,11 +729,18 @@ export function Social({ radar, clients, open, msg }) {
                 </select>
                 <button
                   className={"icon " + (sort ? "blue" : "")}
-                  title={sort ? "Сначала по спросу" : "Сначала новые"}
+                  title={sort ? "Исходный порядок" : "Сначала новые"}
                   aria-pressed={sort}
                   onClick={() => sortBy(!sort)}
                 >
                   <ArrowUpDown />
+                </button>
+              </div>
+              <div className="result-filters">
+                <label><ListFilter size={16}/><input aria-label="Фильтр по тексту результатов" placeholder="Фильтр по тексту"
+                  value={resultQuery} onChange={e=>{setResultQuery(e.target.value);L(12);}}/></label>
+                <button aria-pressed={demandOnly} onClick={()=>{setDemandOnly(!demandOnly);L(12);}}>
+                  <Check size={15}/> Только спрос
                 </button>
               </div>
               {tab === "search" ? <Notices errors={run?.errors} /> : null}
@@ -748,12 +757,12 @@ export function Social({ radar, clients, open, msg }) {
                   </span>
                 </div>
               )}
-              {rows.slice(0, limit).map((item) => (
+              <div className="lead-grid">{rows.slice(0, limit).map((item) => (
                 <Lead
                   key={item.id}
                   item={item}
                   client={clients.find(
-                    (c) => c.socialId === item.id || c.socialUrl === item.url,
+                    (c) => c.socialId === item.id || (item.url && c.socialUrl === item.url),
                   )}
                   add={add}
                   dismiss={
@@ -761,7 +770,7 @@ export function Social({ radar, clients, open, msg }) {
                   }
                   disabled={!!busy}
                 />
-              ))}
+              ))}</div>
               {rows.length > limit && (
                 <button
                   className="outline loadmore"
@@ -773,7 +782,8 @@ export function Social({ radar, clients, open, msg }) {
               {!rows.length && (
                 <div className="empty">
                   <Inbox />
-                  {tab === "inbox"
+                  {resultQuery || demandOnly || source ? "По выбранным фильтрам ничего не найдено."
+                    : tab === "inbox"
                     ? "Здесь появятся новые совпадения по сохранённым запросам."
                     : run?.ok === false
                       ? "Площадки не ответили. Повторите поиск позже."

@@ -27,8 +27,8 @@
       }
       body {
         margin: 0;
-        color: #141b33;
-        background: #f4f6fd;
+        color: #192e28;
+        background: #f8f9f9;
         font:
           16px/1.5 Inter,
           Arial,
@@ -46,9 +46,9 @@
         padding: clamp(34px, 5vw, 90px);
         color: white;
         background:
-          radial-gradient(ellipse at 9% 85%, #375fea 0%, transparent 56%),
-          radial-gradient(ellipse at 84% 61%, #41369c 0%, transparent 62%),
-          linear-gradient(130deg, #101835, #172157 72%, #151d48);
+          radial-gradient(ellipse at 9% 85%, #61c0a6 0%, transparent 56%),
+          radial-gradient(ellipse at 84% 61%, #488a78 0%, transparent 62%),
+          linear-gradient(130deg, #162f28, #224c41 72%, #1e3f36);
         isolation: isolate;
       }
       .brand {
@@ -74,7 +74,7 @@
       }
       header p {
         font-size: clamp(1rem, 1.22vw, 1.23rem);
-        color: #e1e6ff;
+        color: #eef2f0;
         margin-top: 24px;
         max-width: 26em;
       }
@@ -127,7 +127,7 @@
       }
       label {
         display: block;
-        color: #30384f;
+        color: #354a44;
         font-size: 0.93rem;
         font-weight: 545;
         margin-top: 21px;
@@ -143,14 +143,14 @@
           400 1rem/1.4 Inter,
           Arial,
           sans-serif;
-        border: 1px solid #d6dbea;
+        border: 1px solid #dbe5e1;
         display: block;
         width: 100%;
         border-radius: 12px;
         padding: 14px 15px;
         margin-top: 7px;
         background: white;
-        color: #1b2440;
+        color: #213a33;
         min-width: 0;
         transition:
           border-color 0.18s,
@@ -165,12 +165,12 @@
       }
       input::placeholder,
       textarea::placeholder {
-        color: #717a8d;
+        color: #6b9388;
       }
       :is(input, textarea, select):focus {
         outline: none;
-        border-color: #5168ff;
-        box-shadow: 0 0 0 4px #415bfa17;
+        border-color: #83cdb9;
+        box-shadow: 0 0 0 4px #74c7b117;
       }
       select {
         appearance: none;
@@ -185,13 +185,13 @@
         align-items: flex-start;
         gap: 11px;
         cursor: pointer;
-        color: #515e78;
+        color: #54756c;
         font-size: 0.875rem;
         line-height: 1.55;
         font-weight: 430;
       }
       .consent input {
-        accent-color: #435afa;
+        accent-color: #75c8b2;
         flex: none;
         width: 18px;
         height: 18px;
@@ -199,16 +199,16 @@
       }
       button {
         border: none;
-        background: #435afa;
-        color: #fff;
+        background: #75c8b2;
+        color: #f3efe3;
         cursor: pointer;
         font-weight: 580;
         margin-top: 22px;
         padding: 16px;
-        box-shadow: 0 5px 13px #4059f729;
+        box-shadow: 0 5px 13px #71c6af29;
       }
       button:hover {
-        background: #3249e9;
+        background: #5dbea4;
         transform: translateY(-1px);
       }
       button:disabled {
@@ -217,12 +217,12 @@
       }
       button:focus-visible,
       summary:focus-visible {
-        outline: 3px solid #8091ff;
+        outline: 3px solid #b3ccc1;
         outline-offset: 4px;
       }
       details {
         margin-top: 18px;
-        color: #58657d;
+        color: #597c72;
         font-size: 0.87rem;
       }
       summary {
@@ -240,7 +240,7 @@
         margin-top: 12px;
       }
       .result p {
-        color: #4b5977;
+        color: #517168;
         margin-top: 20px;
       }
       .result svg {
@@ -325,6 +325,17 @@
           transition: none !important;
         }
       }
+      :root{color-scheme:dark}
+      body{background:#141618;color:#e7e9ec}
+      header{background:#1c1e21;color:#e7e9ec;border-right:1px solid #303338}
+      header p,label,.consent,details,.result p{color:#a2a7af}
+      .orbit{display:none}
+      input,textarea,select{background-color:#1c1e21;color:#e7e9ec;border-color:#383c42}
+      select{background-color:#1c1e21}
+      input::placeholder,textarea::placeholder{color:#858a92}
+      button,button:hover{background:#d6dce2;color:#171a1d;box-shadow:none}
+      .consent input{accent-color:#b9c9d6}
+      :is(input,textarea,select):focus{border-color:#aebfce;box-shadow:0 0 0 2px #8795a42b}
     </style>
   </head>
   <body>
@@ -355,20 +366,20 @@
             <radialGradient id="sphere" cx=".28" cy=".14" r=".92">
               <stop stop-color="#f6fffe" />
               <stop offset=".13" stop-color="#a7eaff" />
-              <stop offset=".35" stop-color="#668ffd" />
-              <stop offset=".62" stop-color="#3846df" />
-              <stop offset=".89" stop-color="#27269b" />
-              <stop offset="1" stop-color="#c1a8ff" />
+              <stop offset=".35" stop-color="#90d3c1" />
+              <stop offset=".62" stop-color="#5abda2" />
+              <stop offset=".89" stop-color="#3a8772" />
+              <stop offset="1" stop-color="#cbdcd5" />
             </radialGradient>
             <radialGradient id="sat" cx=".21" cy=".23" r=".86">
               <stop stop-color="white" />
               <stop offset=".5" stop-color="#8ef8ff" />
-              <stop offset="1" stop-color="#358aff" />
+              <stop offset="1" stop-color="#6fc5ae" />
             </radialGradient>
             <linearGradient id="line">
               <stop stop-color="#88f8ff" />
               <stop offset=".4" stop-color="white" />
-              <stop offset="1" stop-color="#bd92ff" />
+              <stop offset="1" stop-color="#bed3ca" />
             </linearGradient>
           </defs>
           <g transform="translate(345,250) rotate(-23)">
@@ -445,9 +456,9 @@
             autocomplete="off"
           />
           <label class="consent"
-            ><input name="consent" type="checkbox" required />Соглашаюсь на
-            обработку моих данных владельцем формы для ответа на заявку.</label
+            ><input name="consent" type="checkbox" required /><span>Даю владельцу формы <a href="/request-consent" target="_blank" rel="noopener">согласие на обработку персональных данных</a> для ответа на заявку.</span></label
           >
+          <p><a href="/privacy" target="_blank" rel="noopener">Политика обработки данных</a> · <a href="/rights" target="_blank" rel="noopener">Отозвать согласие</a></p>
           <div role="alert"></div>
           <button>Отправить заявку</button>
           <details>
@@ -493,17 +504,25 @@
         alertBox = form.querySelector("[role=alert]"),
         send = form.querySelector("button");
       let id = crypto.randomUUID();
+      if(new URLSearchParams(location.search).get("offer")==="crm" && !new URLSearchParams(location.search).has("form")){
+        document.querySelector("h1").textContent="Орбита CRM";
+        document.querySelector("header p").textContent="Расскажите о команде и задачах, чтобы обсудить стоимость внедрения.";
+        form.querySelector("h2").textContent="Запросить предложение";
+        form.elements.topic.value="Стоимость и сроки";
+        form.elements.message.placeholder="Сколько человек в команде? Какие процессы хотите автоматизировать?";
+      }
       form.addEventListener("submit", async (e) => {
         e.preventDefault();
         if (send.disabled) return;
         const data = Object.fromEntries(new FormData(form));
         data.id = id;
         data.consent = !!data.consent;
+        data.consentVersion = "2026-12-16.1";
         send.disabled = true;
         send.textContent = "Отправляем…";
         alertBox.textContent = "";
         try {
-          const r = await fetch("/apply", {
+          const r = await fetch("/apply"+location.search, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(data),

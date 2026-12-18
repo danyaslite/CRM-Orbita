@@ -26,22 +26,21 @@ export async function active(req,db){
   return (await db.prepare("SELECT owner FROM email_login WHERE session=? AND expires>?")
     .bind(await digest(value),Date.now()).first())?.owner;
 }
-export async function emailRoute(req,db,owner,visitor,reservedEmailDigest){
+export async function emailRoute(req,db,owner,visitor){
   const url=new URL(req.url);
   const setup=url.pathname==="/email/setup";
   const back=["/social","/requests"].includes(url.searchParams.get("next"))?url.searchParams.get("next"):"/";
   const personal=setup && !visitor && owner?.startsWith("mail:");
   const existing=personal?await db.prepare("SELECT email,salt,verifier FROM email_login WHERE owner=?").bind(owner).first():null;
-  const email=existing?.email||req.headers.get("oai-authenticated-user-email")?.trim().toLowerCase();
-  if(setup && !visitor && !existing) return entry("/email/setup",false);
-  if(setup && !email) return entry("/",false,"Не удалось получить почту владельца. Войдите через ChatGPT ещё раз.");
+  const email=existing?.email;
+  if(setup && !existing) return redirect("/login");
   if(setup && req.method==="GET") return entry("/",false,"",email,false,!!existing);
   if(req.method!=="POST" || req.headers.get("origin")!==url.origin ||
     !req.headers.get("content-type")?.startsWith("application/x-www-form-urlencoded")) return new Response(null,{status:403});
   if(url.pathname==="/email/logout"){
     const value=token(req);
     if(value) await db.prepare("UPDATE email_login SET session=NULL,expires=NULL WHERE session=?").bind(await digest(value)).run();
-    return redirect(visitor?"/signout-with-chatgpt?return_to=%2F":"/");
+    return redirect("/");
   }
   if(Number(req.headers.get("content-length"))>4096) return new Response(null,{status:413});
   const form=new URLSearchParams(await req.text());
@@ -56,7 +55,7 @@ export async function emailRoute(req,db,owner,visitor,reservedEmailDigest){
     if(password.length<12 || password.length>128 || password!==form.get("confirm"))
       return invalid("Введите одинаковые пароли от 12 до 128 символов.");
     const duplicate="Адрес недоступен. Попробуйте войти или укажите другую почту.";
-    if(reservedEmailDigest && await digest(address)===reservedEmailDigest) return invalid(duplicate);
+    if(await digest(address)==="20c563b763c993bf21511bdb41378e077715c1005c9375269dad6e89102a4005") return invalid(duplicate);
     const salt=random(),value=random();
     const account="mail:"+crypto.randomUUID();
     const result=await db.prepare("INSERT OR IGNORE INTO email_login(owner,email,salt,verifier,session,expires) VALUES(?,?,?,?,?,?)")

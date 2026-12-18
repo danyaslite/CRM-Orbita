@@ -4,9 +4,10 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "node test.mjs",
+    "test": "node test.mjs && node sales-insights.test.mjs",
     "build": "node build.mjs",
-    "db:generate": "drizzle-kit generate"
+    "db:generate": "drizzle-kit generate",
+    "build:pages": "node build-pages.mjs"
   },
   "keywords": [],
   "author": "",

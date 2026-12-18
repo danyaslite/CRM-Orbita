@@ -1,4 +1,4 @@
-name: Publish GitHub Pages
+name: Publish CRM demo
 on:
   push:
     branches: [main]
@@ -17,16 +17,17 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
-      - name: Configure Pages
-        uses: actions/configure-pages@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          enablement: true
-      - name: Upload redirect page
-        uses: actions/upload-pages-artifact@v3
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build:pages
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
         with:
-          path: .
-      - name: Deploy Pages
+          path: site
+      - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4

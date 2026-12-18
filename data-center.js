@@ -23,7 +23,7 @@ export async function dataCenter(req,db,owner){
         <label>Текущий пароль<input name="password" type="password" autocomplete="current-password" maxlength="128" required></label>
         <label><input type="checkbox" name="confirm" value="erase" required>Понимаю, что все записи этой рабочей области будут удалены безвозвратно</label>
         <button style="background:#ac223b">Удалить аккаунт и записи CRM</button>
-      </form>`:'<p>Для основной рабочей области и аккаунтов, связанных с ChatGPT, удаление проходит через <a href="/rights">запрос администратору</a>. Аккаунт ChatGPT при этом сохраняется.</p>'}`);
+      </form>`:'<p>Для удаления данных обратитесь к <a href="/rights">администратору</a>.</p>'}`);
   }
   if(req.method!=="POST"||req.headers.get("origin")!==url.origin||
     !req.headers.get("content-type")?.startsWith("application/x-www-form-urlencoded")||

@@ -1,0 +1,153 @@
+/* Neutral dark workspace */
+:root {
+  color-scheme: dark;
+  --bg:#141618; --surface:#1c1e21; --raised:#222529; --line:#303338;
+  --ink:#e7e9ec; --sub:#a2a7af; --blue:#b9c9d6; --tint:#30363d;
+  --edge:12px; background:var(--bg); color:var(--ink);
+  scrollbar-color:#484c52 transparent;
+}
+* {scrollbar-color:#484c52 transparent}
+::selection {background:#46515d;color:#fff}
+.app main,.app .workspace {background:var(--bg)}
+.app aside {background:#191b1e;border-color:var(--line);color:var(--ink)}
+.app .logo {color:var(--ink);letter-spacing:-.055em}
+.app .logo svg {filter:grayscale(1) brightness(1.7)}
+.app .spaceart,.app .insight-art,.app .radar-scene,
+.app .sales-pulse:before,.app .social-hero:before {display:none}
+.app aside :is(nav,.fav) button {color:var(--sub);box-shadow:none;background:transparent}
+.app aside :is(nav,.fav) button:hover {background:#26292d;color:var(--ink)}
+.app aside nav button.selected,.app aside nav button.selected:hover {
+  background:#30343a;color:var(--ink);box-shadow:none
+}
+.app aside nav button.selected svg,.app .nav-caption,.app .fav h4 {color:var(--sub)}
+.app .fav,.app .lower,.app .secondary-caption {border-color:var(--line)}
+.app header,.app .dock {background:#191b1e;border-color:var(--line);box-shadow:none}
+.app header .search,.app input,.app textarea,.app select,
+.app .social .discovery,.app .social .niche-row select,.app .social .list-tools select,
+.app .result-filters label,.app .view-form input {
+  background-color:var(--surface);border-color:var(--line);color:var(--ink)
+}
+.app input::placeholder,.app textarea::placeholder {color:#858a92}
+.app :is(input,textarea,select):focus {border-color:#8795a4;box-shadow:0 0 0 2px #8795a42b}
+.app :is(button,a,input,select,textarea):focus-visible {outline:2px solid #aebfce;outline-offset:3px}
+.app .workspace-crumb,.app .workspace-crumb b,.app label,.app .stat-label,
+.app .cardtop .grow > span,.app .lanehead > span,.app .cardbottom span,
+.app .legal-links,.app .signout,.app .muted {color:var(--sub)}
+.app .primary,.app .demo-caption a,.app .auth-actions button.primary {
+  background:#d6dce2;color:#171a1d;border:1px solid #d6dce2;box-shadow:none
+}
+.app .primary:hover,.app .demo-caption a:hover {background:#edf0f3;color:#171a1d}
+.app .primary.danger {background:#a63d49;color:#fff;border-color:#a63d49}
+.app .outline,.app .switch,.app .addcard,.app .social .lead-tools .outline {
+  background:transparent;border-color:var(--line);color:var(--ink);box-shadow:none
+}
+.app :is(.outline,.icon,.menuitem,.addcard):hover {background:#292c30;color:var(--ink)}
+.app .stat,.app .panel,.app .card,.app .tablebox,.app .radar-console,
+.app .radar-list,.app .request-form,.app .social .lead,.app .social .watch,
+.app dialog,.app .forecast-total {
+  background:var(--surface);color:var(--ink);border:1px solid var(--line);box-shadow:none
+}
+.app .stat:nth-child(n) {border:1px solid var(--line);border-radius:var(--edge)}
+.app .stat:hover,.app .card:hover,.app .social .lead:hover {
+  background:#24272b;border-color:#494e55;box-shadow:none;transform:none
+}
+.app .lane {background:#191b1e;border:1px solid var(--line);border-radius:var(--edge)}
+.app .lane:nth-child(n) {border-top-color:var(--line)}
+.app .lane.over {background:#292d32;box-shadow:0 0 0 2px #494e55}
+.app .cardtop h3,.app .lanehead b,.app .lead-name,.app .stat b {color:var(--ink)}
+.app .lanehead,.app .cardbottom,.app td,.app .attention-row {border-color:var(--line)}
+.app .sales-pulse,.app .social .social-hero,.app .demo-caption {
+  background:var(--surface);border:1px solid var(--line);color:var(--ink);box-shadow:none
+}
+.app .sales-pulse {min-height:0;padding:20px 22px}
+.app .pulse-kicker,.app .radar-eyebrow {color:var(--sub);letter-spacing:.08em}
+.app .pulse-light,.app .radar-eyebrow span {background:#9eabb7;box-shadow:none}
+.app .sales-pulse h2,.app .social .social-hero p,.app .pulse-numbers span,
+.app .demo-caption span,.app .radar-status {color:var(--sub)}
+.app .pulse-actions button,.app .radar-status {
+  background:var(--raised);border:1px solid var(--line);color:var(--ink)
+}
+.app .pulse-actions button:hover {background:#30343a}
+.app .pulse-actions b,.app .radar-status svg {color:var(--blue)}
+.app .social .social-hero {min-height:0;padding:20px 22px}
+.app .radar-intro {width:100%}
+.app .counter,.app .switch .sel,.app .dock [aria-current],
+.app .social .radar-tabs button[aria-pressed="true"],.app .result-filters button[aria-pressed="true"],
+.app .social .networks button[aria-pressed="true"] {
+  background:var(--tint);color:var(--ink);border-color:#49515a;box-shadow:none
+}
+.app .social .radar-tabs,.app .social .networks button[aria-pressed="false"],
+.app .social .result-summary span,.app .social .hints button {
+  background:var(--raised);color:var(--sub);border-color:var(--line)
+}
+.app :is(.tag,.t0,.t1,.t2,.t3,.t4,.trend,.insight-icon,.console-icon,.source-check),
+.app button[aria-pressed="true"] .source-check {
+  background:#30343a;color:#c5cbd2;border-color:#41464d
+}
+.app .negative,.app .late {color:#e498a1;background:#38272c}
+.app .trend:not(.negative) {color:#a7c7b5;background:#26352e}
+.app :is(.link,.blue,.forecast-stage,.section-eyebrow) {color:var(--blue)}
+.app :is(.blue,.green,.today) {background-color:transparent}
+.app :is(.forecast-total span,.forecast-row small,.attention-row small,.social .lead-content p,
+.social .lead-extra,.radar-privacy,.social .monitor-clock,.source-heading span) {color:var(--sub)}
+.app :is(.insight-icon,.console-icon,.forecast-total) {background:var(--raised);color:var(--ink)}
+.app :is(tbody tr:hover,.line:hover,.bar:hover,.menuitem:hover) {background:var(--raised)}
+.app .shade,.app dialog::backdrop {background:#0009;backdrop-filter:none}
+.app .toast {background:var(--raised);color:var(--ink);border:1px solid var(--line)}
+.app kbd {background:var(--raised);color:var(--sub);border-color:var(--line)}
+.app .social .radar-tabs button b {background:var(--surface);color:var(--sub)}
+.app .social .lead-tools .existing {background:#26352e;color:#a7c7b5;border-color:#394b40}
+.app .stage {--color:#929ca7 !important}
+.app .radar-dot {background:#a7c7b5}
+.app .title h1,.app .social .social-hero h1 {letter-spacing:-.045em;font-weight:650}
+@media (max-width:760px) {
+  .app .sales-pulse,.app .social .social-hero {padding:16px}
+}
+.app .sales-pulse h2 {margin-top:0;font-size:16px;font-weight:550}
+.app .social .social-hero p {margin-top:8px}
+.app .profile small,.app .social .lead-name:hover {color:var(--sub)}
+.app .social .lead-name:hover {color:var(--ink)}
+.app .social .monitor-clock,.app .social .networks button[aria-pressed="true"] {
+  background:#292d32;color:#b9c1ca;border-color:#393e45
+}
+.app .social .monitor-clock svg {color:#b9c1ca}
+.app .social .source-check {background:#30343a;color:#c5cbd2}
+.app .requests .intake-head {
+  background:var(--surface);color:var(--ink);border:1px solid var(--line);
+  padding:20px 22px;gap:14px;box-shadow:none
+}
+.app .requests .intake-mark {
+  background:var(--raised);border:1px solid var(--line);color:var(--sub);
+  width:44px;height:44px;border-radius:10px
+}
+.app .requests .intake-head p,.app .requests .incoming p,
+.app .requests .request-date,.app .requests .request-source {color:var(--sub)}
+.app .requests .request-source {background:var(--raised)}
+.app .requests .intake-head .outline {color:var(--ink);border-color:var(--line)}
+.app .requests .intake-head .primary {background:#d6dce2;color:#171a1d}
+.app .requests [role=alert] {background:#38272c;color:#e498a1}
+/* Readable text and calendar states on dark surfaces */
+.app .calendar button {
+  background:#24272b;color:#e7e9ec;border:1px solid #363a40;
+  box-shadow:none;font-weight:600
+}
+.app .calendar button.outside {background:#1b1d20;color:#a2a7af}
+.app .calendar button.now {border-color:#aab8c5;color:#e7e9ec}
+.app .calendar button:hover {background:#30353b;color:#f1f3f5}
+.app .calendar button.chosen,.app .calendar button.chosen:hover {
+  background:#c7d0d9;color:#171a1d;border-color:#c7d0d9
+}
+.app .calendar button em {
+  background:#363c43;color:#e7e9ec;font-style:normal;font-weight:600
+}
+.app .calendar button.chosen em {background:#aab5bf;color:#171a1d}
+.app .calendar span {color:#b4bac2}
+.app .requests .radar-tabs button {color:#b1b7bf}
+.app .requests .radar-tabs button[aria-pressed="true"] {color:#e7e9ec}
+.app .requests .radar-tabs button b,.app .requests .radar-tabs button[aria-pressed="true"] b {
+  background:#343940;color:#e1e5e9
+}
+.app .requests .incoming p,.app .requests .request-date,.app .requests .request-source,
+.app .requests .intake-head p {color:#b1b7bf}
+.app .requests .request-source {background:#30343a}
+.app .requests .request-form label {color:#c3c8cf}

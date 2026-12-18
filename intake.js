@@ -1,5 +1,5 @@
 export const formOrigin =
-  "https://orbita-crm-s1l9qw.lastfrond512.chatgpt.site/apply";
+  "https://danyaslite.github.io/CRM-Orbita/apply.html";
 export const topics = [
   "Консультация",
   "Стоимость и сроки",
@@ -17,7 +17,7 @@ function validId(id) {
   );
 }
 export async function intake(req, db, owner, reply, customer) {
-  if (!owner)
+  if (!owner && !customer)
     return reply({ error: "Для отправки заявки войдите на сайт." }, 401);
   if (
     req.method !== "POST" ||
@@ -26,7 +26,7 @@ export async function intake(req, db, owner, reply, customer) {
   )
     return reply({}, 403);
   const raw = await req.text();
-  if (raw.length > 16000)
+  if (raw.length > 1900000)
     return reply({ error: "Сократите текст заявки." }, 413);
   let data;
   try {
@@ -36,12 +36,34 @@ export async function intake(req, db, owner, reply, customer) {
   }
   if (!data || typeof data !== "object") return reply({}, 400);
   const { action, id, state } = data;
+  if (action === "accept" && !customer) {
+    if (!validId(id) || !Number.isSafeInteger(data.rev) || data.rev < 0 || !data.workspace)
+      return reply({}, 400);
+    const workspace = data.workspace;
+    if (!["tasks", "deals", "clients", "users", "events"].every((k) => Array.isArray(workspace[k])))
+      return reply({}, 400);
+    const records = JSON.stringify(workspace);
+    if (new TextEncoder().encode(records).length > 1800000) return reply({}, 413);
+    const requestExists = "EXISTS (SELECT 1 FROM requests WHERE id=? AND owner=? AND state='new')";
+    const first = data.rev === 0
+      ? db.prepare(`INSERT OR IGNORE INTO workspaces(owner,records,rev) SELECT ?,?,1 WHERE ${requestExists}`)
+          .bind(owner, records, id, owner)
+      : db.prepare(`UPDATE workspaces SET records=?,rev=rev+1 WHERE owner=? AND rev=? AND ${requestExists}`)
+          .bind(records, owner, data.rev, id, owner);
+    const second = db.prepare(`UPDATE requests SET state='accepted' WHERE id=? AND owner=? AND state='new' AND EXISTS (SELECT 1 FROM workspaces WHERE owner=? AND rev=? AND EXISTS (SELECT 1 FROM json_each(json_extract(records,'$.deals')) WHERE json_extract(value,'$.requestId')=?))`)
+      .bind(id, owner, owner, data.rev + 1, id);
+    const results = await db.batch([first, second]);
+    if (!results?.[0]?.meta?.changes || !results?.[1]?.meta?.changes)
+      return reply({ error: "Заявка уже изменилась или данные устарели. Обновите список." }, 409);
+    return reply({ ok: true, rev: data.rev + 1 });
+  }
   if (customer || action === "create") {
     const bad = (error) => reply({ error }, 400);
     if (!validId(id) || data.website)
       return bad("Не удалось проверить форму. Обновите страницу.");
-    if (customer && data.consent !== true)
+    if (customer && (data.consent !== true || data.consentVersion!==version))
       return bad("Нужно согласие на обработку данных.");
+    if(!customer && data.basis!=="confirmed")return bad("Подтвердите основание для внесения данных.");
     const [name, contact, topic, message] = [
       "name",
       "contact",
@@ -67,9 +89,9 @@ export async function intake(req, db, owner, reply, customer) {
     const source = customer ? "form" : "crm";
     await db
       .prepare(
-        "INSERT INTO requests(id,owner,created,name,contact,topic,message,source) VALUES(?,?,?,?,?,?,?,?) ON CONFLICT(id) DO NOTHING",
+        "INSERT INTO requests(id,owner,created,name,contact,topic,message,source,consent_version) VALUES(?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO NOTHING",
       )
-      .bind(id, owner, Date.now(), name, contact, topic, message, source)
+      .bind(id, owner, Date.now(), name, contact, topic, message, source,customer?version:null)
       .run();
     const item = await db
       .prepare("SELECT " + fields + " FROM requests WHERE owner=? AND id=?")
@@ -136,3 +158,4 @@ export async function intake(req, db, owner, reply, customer) {
   }
   return reply({}, 400);
 }
+import { version } from "./legal.js";

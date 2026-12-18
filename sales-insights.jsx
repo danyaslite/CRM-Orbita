@@ -3,30 +3,11 @@ import { ArrowDownRight, ArrowUpRight, CircleAlert, SlidersHorizontal, Target, T
 import { rub } from "./data.js";
 import { salesForecast, attentionQueue, weightsOf } from "./sales-insights.js";
 
-function OrbitArt() {
-  return <svg className="insight-art" viewBox="0 0 360 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <defs>
-      <radialGradient id="orb-sphere" cx=".28" cy=".2" r=".83">
-        <stop stopColor="#f4e3ff"/><stop offset=".24" stopColor="#b99bff"/>
-        <stop offset=".58" stopColor="#7253d3"/><stop offset="1" stopColor="#32265e"/>
-      </radialGradient>
-      <linearGradient id="orb-line"><stop stopColor="#c6a9ff" stopOpacity=".1"/><stop offset=".55" stopColor="#decaff"/><stop offset="1" stopColor="#69ddc1" stopOpacity=".4"/></linearGradient>
-    </defs>
-    <g transform="translate(185 90) rotate(-23)" fill="none" stroke="url(#orb-line)">
-      {[0,1,2,3,4].map(i=><ellipse key={i} rx={68+i*22} ry={23+i*10} strokeWidth={i===2?1.5:.8} opacity={.9-i*.1}/>)}
-      <circle r="43" fill="url(#orb-sphere)" stroke="none"/>
-      <path d="M-112 0a112 43 0 0 0 224 0" strokeWidth="1.5"/>
-      <circle cx="91" cy="-25" r="4" fill="#79e3cc" stroke="none"/>
-      <circle cx="-128" cy="27" r="2.5" fill="#e1caff" stroke="none"/>
-    </g>
-  </svg>;
-}
 export function SalesPulse({ deals, tasks, weights, today, onForecast, onAttention }) {
   const forecast = salesForecast(deals, weights);
   const queue = attentionQueue(deals, tasks, today);
   return <section className="sales-pulse" aria-label="Пульс продаж">
     <div className="pulse-copy">
-      <div className="pulse-kicker"><span className="pulse-light"/> ПУЛЬС ПРОДАЖ</div>
       <h2>Прогноз воронки</h2>
       <div className="pulse-numbers"><strong>{rub(Math.round(forecast.weighted))}</strong><span>взвешенный прогноз</span></div>
     </div>
@@ -34,7 +15,6 @@ export function SalesPulse({ deals, tasks, weights, today, onForecast, onAttenti
       <button onClick={onForecast}><TrendingUp size={17}/> Прогноз</button>
       <button onClick={onAttention}><CircleAlert size={17}/> Внимание <b>{queue.length}</b></button>
     </div>
-    <OrbitArt/>
   </section>;
 }
 export function ForecastPanel({ deals, weights, save, busy, stages, onStage }) {

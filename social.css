@@ -12,11 +12,11 @@ aside nav button.radar-nav {
   position: absolute;
   width: 7px;
   height: 7px;
-  background: #4271ff;
+  background: #78c9b3;
   border-radius: 50%;
   left: 27px;
   top: 10px;
-  box-shadow: 0 0 0 2px #fff;
+  box-shadow: 0 0 0 2px #f3efe3;
 }
 .social {
   container-type: inline-size;
@@ -26,11 +26,11 @@ aside nav button.radar-nav {
   overflow: hidden;
   border-radius: 21px;
   padding: 34px clamp(23px, 3vw, 48px) 32px;
-  color: #fff;
+  color: #f3efe3;
   background:
-    radial-gradient(ellipse at 86% 16%, #524dc4 0%, transparent 44%),
-    radial-gradient(ellipse at 72% 115%, #315eea 1%, transparent 55%),
-    linear-gradient(112deg, #121a4a 4%, #222c79 62%, #25206a);
+    radial-gradient(ellipse at 86% 16%, #62af9a 0%, transparent 44%),
+    radial-gradient(ellipse at 72% 115%, #5dbea4 1%, transparent 55%),
+    linear-gradient(112deg, #1c4036 4%, #316a5b 62%, #2d5d50);
   isolation: isolate;
 }
 .constellation {
@@ -41,7 +41,7 @@ aside nav button.radar-nav {
   max-width: 510px;
   aspect-ratio: 1.4;
   z-index: -1;
-  background: radial-gradient(ellipse, #7584ff8c 0%, transparent 60%);
+  background: radial-gradient(ellipse, #adc7bc8c 0%, transparent 60%);
   pointer-events: none;
 }
 .orbit-glint {
@@ -94,7 +94,7 @@ aside nav button.radar-nav {
   letter-spacing: -0.036em;
 }
 .social-hero p {
-  color: #dbe0ff;
+  color: #ebefed;
   margin: 8px 0 23px;
   font-size: 0.955rem;
   line-height: 1.45;
@@ -106,15 +106,15 @@ aside nav button.radar-nav {
   gap: 8px;
   padding: 6px 6px 6px 17px;
   border-radius: 14px;
-  background: white;
-  color: #707995;
-  box-shadow: 0 7px 25px #0e123942;
+  background: #f3efe3;
+  color: #6f968c;
+  box-shadow: 0 7px 25px #16312a42;
   transition: box-shadow 0.2s;
 }
 .discovery:focus-within {
   box-shadow:
-    0 0 0 3px #8daeff,
-    0 6px 26px #14174b70;
+    0 0 0 3px #bbd1c8,
+    0 6px 26px #1e413870;
 }
 .discovery input {
   color: var(--ink);
@@ -136,9 +136,9 @@ aside nav button.radar-nav {
   margin-top: 18px;
 }
 .networks button {
-  color: #f1f3ff;
-  background: #172561a1;
-  border: 1px solid #ffffff36;
+  color: #f7f9f8;
+  background: #245447a1;
+  border: 1px solid #f3efe336;
   min-height: 36px;
   font-size: 0.867rem;
   font-weight: 510;
@@ -151,11 +151,11 @@ aside nav button.radar-nav {
   padding-right: 31px;
 }
 .networks button[aria-pressed="true"] {
-  background: #ffffff18;
-  border-color: #ffffff60;
+  background: #f3efe318;
+  border-color: #f3efe360;
 }
 .networks button:hover {
-  background: #ffffff35;
+  background: #f3efe335;
 }
 .networks button .lucide {
   stroke: #c6fded;
@@ -190,7 +190,7 @@ aside nav button.radar-nav {
 }
 .hints button {
   font-size: 0.84rem;
-  color: #4255bc;
+  color: #57a791;
   font-weight: 480;
 }
 .hints button:hover {
@@ -221,12 +221,12 @@ aside nav button.radar-nav {
 }
 .radar-tabs {
   gap: 23px;
-  border-bottom: 1px solid #dee3ef;
+  border-bottom: 1px solid #e3eae7;
   margin: 0 0 16px;
 }
 .radar-tabs button {
   min-height: 46px;
-  color: #626e86;
+  color: #61877d;
   font-weight: 550;
   letter-spacing: -0.015em;
   border-radius: 0;
@@ -253,21 +253,21 @@ aside nav button.radar-nav {
   min-width: 20px;
   text-align: center;
   padding: 0 5px;
-  background: #e8ebf3;
+  background: #f0eeeb;
   border-radius: 6px;
 }
 .radar-tabs [aria-pressed="true"] b {
-  background: #e2e8ff;
+  background: #eff2f1;
 }
 .radar-tabs .refresh {
   font-size: 0.85rem;
   color: var(--blue);
 }
 .radar-list {
-  background: #fff;
+  background: #f3efe3;
   box-shadow:
-    0 2px 6px #1f315908,
-    0 0 0 1px #1828500c;
+    0 2px 6px #294f4508,
+    0 0 0 1px #22463c0c;
   border-radius: 16px;
   animation: enter 0.24s;
   display: flow-root;
@@ -292,7 +292,7 @@ aside nav button.radar-nav {
   max-width: 185px;
   cursor: pointer;
   padding-block: 6px;
-  color: #505d74;
+  color: #527269;
   font-weight: 500;
 }
 .source-errors {
@@ -303,14 +303,14 @@ aside nav button.radar-nav {
 }
 .lead,
 .watch {
-  border-top: 1px solid #e8ebf4;
+  border-top: 1px solid #ecf0ee;
   gap: 16px;
   align-items: flex-start;
   transition: background 0.16s;
 }
 .lead:hover,
 .watch:hover {
-  background: #fafbff;
+  background: #f3efe3;
 }
 .lead-content {
   min-width: 0;
@@ -319,12 +319,12 @@ aside nav button.radar-nav {
 .source-line {
   flex-wrap: wrap;
   gap: 5px 10px;
-  color: #6b7489;
+  color: #668e83;
   font-size: 0.82rem;
   overflow-wrap: anywhere;
 }
 .source-line b {
-  color: #3a465e;
+  color: #405852;
   font-size: 0.86rem;
 }
 .source-line time {
@@ -344,11 +344,11 @@ aside nav button.radar-nav {
   background: #e0f7ee;
 }
 .type-label {
-  background: #eeefff;
-  color: #5a57bc;
+  background: #f5f8f7;
+  color: #69aa99;
 }
 .lead-name {
-  color: #1b2236;
+  color: #20312d;
   font-size: 1.035rem;
   line-height: 1.38;
   font-weight: 630;
@@ -360,10 +360,10 @@ aside nav button.radar-nav {
   color: var(--blue);
 }
 .lead-name svg {
-  color: #79859e;
+  color: #799e94;
 }
 .lead-content p {
-  color: #4e586e;
+  color: #4f6d65;
   font-size: 0.926rem;
   margin: 5px 0 0;
   max-width: 79ch;
@@ -391,7 +391,7 @@ aside nav button.radar-nav {
   font-weight: 480;
   font-size: 0.8rem;
   gap: 4px;
-  color: #4256cf;
+  color: #5bb69e;
 }
 .lead-tools {
   margin-left: auto;
@@ -403,12 +403,12 @@ aside nav button.radar-nav {
   font-size: 0.85rem;
   min-height: 36px;
   padding: 0 12px;
-  color: #394ed8;
-  border-color: #dbe0fc;
+  color: #56bba0;
+  border-color: #e9eeec;
 }
 .lead-tools .outline:hover,
 .watch-btns .outline:hover {
-  background: #eff2ff;
+  background: #f6f8f7;
 }
 .lead-tools .existing {
   color: #0c8160;
@@ -423,7 +423,7 @@ aside nav button.radar-nav {
   min-height: 181px;
   justify-content: center;
   text-align: center;
-  color: #4351cb;
+  color: #5bb39b;
   font-size: 0.925rem;
 }
 .radar-list .empty {
@@ -720,15 +720,15 @@ aside nav button.radar-nav {
   margin: 0 0 14px;
 }
 .niche-row label {
-  color: #e0e6ff;
+  color: #edf2f0;
   font-size: 0.9rem;
 }
 .niche-row select {
-  background-color: #ffffff17;
-  color: #fff;
+  background-color: #f3efe317;
+  color: #f3efe3;
   cursor: pointer;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='white' stroke-width='1.8'%3E%3Cpath d='m5 8 5 5 5-5'/%3E%3C/svg%3E");
-  border-color: #ffffff50;
+  border-color: #f3efe350;
   width: 218px;
   max-width: 100%;
   padding-block: 7px;
@@ -737,17 +737,17 @@ aside nav button.radar-nav {
   font-weight: 530;
 }
 .niche-row select option {
-  background: white;
+  background: #f3efe3;
   color: var(--ink);
 }
 .niche-row select:focus {
-  box-shadow: 0 0 0 2px #a5bfff;
+  box-shadow: 0 0 0 2px #c9dbd3;
 }
 .monitor-clock {
   display: flex;
   align-items: center;
   gap: 6px;
-  color: #d9e3ff;
+  color: #eaeeec;
   font-size: 0.815rem;
   white-space: nowrap;
   margin-left: auto;
@@ -756,7 +756,7 @@ aside nav button.radar-nav {
   margin-bottom: 17px;
 }
 .matched-key {
-  color: #55637e;
+  color: #597a71;
 }
 .result-summary {
   display: flex;
@@ -764,17 +764,17 @@ aside nav button.radar-nav {
   gap: 20px;
   flex-wrap: wrap;
   font-size: 0.83rem;
-  color: #59667e;
+  color: #5a7d73;
   padding: 0 24px 16px;
 }
 .result-summary b {
-  color: #1e2b45;
+  color: #253e37;
   margin-left: 4px;
 }
 .watch-terms {
   font-size: 0.92rem;
   overflow-wrap: anywhere;
-  color: #3e4d67;
+  color: #456059;
 }
 @container (max-width:850px) {
   .radar-controls .hints {
@@ -793,7 +793,7 @@ aside nav button.radar-nav {
   }
   .niche-row select {
     max-width: 65%;
-    background-color: #303986;
+    background-color: #3f7768;
   }
 }
 @container (max-width:615px) {
@@ -834,16 +834,16 @@ aside nav button.radar-nav {
   margin-left: auto;
 }
 .social .networks button[aria-pressed="false"] {
-  background: #141c5266;
+  background: #1f473c66;
   border-color: transparent;
   opacity: 0.81;
 }
 .social .networks button[aria-pressed="true"] {
-  background: #5369ea69;
-  border-color: #cddcff83;
+  background: #75c8b269;
+  border-color: #e3e9e683;
 }
 .social .networks button:hover {
-  border-color: white;
+  border-color: #f3efe3;
   transform: translateY(-1px);
 }
 .social .constellation {
@@ -855,8 +855,8 @@ aside nav button.radar-nav {
 }
 .social .lead-extra .matched-key {
   padding: 1px 5px;
-  background: #f2f4fb;
-  color: #50618b;
+  background: #f5f8f7;
+  color: #5a8176;
   border-radius: 4px;
 }
 .intake-head {
@@ -866,9 +866,9 @@ aside nav button.radar-nav {
   border-radius: 19px;
   padding: 31px;
   background:
-    radial-gradient(ellipse at 90% 50%, #4d51ae, transparent 58%),
-    linear-gradient(112deg, #121a4a, #223482);
-  color: white;
+    radial-gradient(ellipse at 90% 50%, #5e9d8c, transparent 58%),
+    linear-gradient(112deg, #1c4036, #337160);
+  color: #f3efe3;
   margin-bottom: 20px;
 }
 .intake-mark {
@@ -878,12 +878,12 @@ aside nav button.radar-nav {
   width: 62px;
   height: 62px;
   border-radius: 18px;
-  border: 1px solid #ffffff45;
-  background: #ffffff1a;
+  border: 1px solid #f3efe345;
+  background: #f3efe31a;
 }
 .intake-head p {
   margin: 6px 0 0;
-  color: #e3e9ff;
+  color: #eff3f1;
   font-size: 0.94rem;
 }
 .intake-actions,
@@ -900,15 +900,15 @@ aside nav button.radar-nav {
 }
 .intake-head .outline {
   background: transparent;
-  color: #fff;
-  border-color: #ffffff5c;
+  color: #f3efe3;
+  border-color: #f3efe35c;
 }
 .intake-head .outline:hover {
-  background: #ffffff18;
+  background: #f3efe318;
 }
 .intake-head .primary {
-  background: white;
-  color: #3143c7;
+  background: #f3efe3;
+  color: #4bad92;
 }
 .incoming {
   padding: 22px 26px;
@@ -933,7 +933,7 @@ aside nav button.radar-nav {
 .incoming p {
   white-space: pre-wrap;
   max-width: 76ch;
-  color: #434f66;
+  color: #47625b;
   margin: 10px 0 16px;
 }
 .incoming small {
@@ -957,24 +957,24 @@ aside .fav {
   padding-top: 17px;
 }
 aside nav button.selected {
-  background: linear-gradient(104deg, #e3eaff, #edefff);
-  color: #2d47df;
+  background: linear-gradient(104deg, #eff3f1, #f5f7f6);
+  color: #52ba9e;
 }
 .lanehead .counter {
   background: var(--tone-bg);
   color: var(--tone-ink);
 }
 .stat:nth-child(1) {
-  background: linear-gradient(140deg, #fff 40%, #f0f5ff);
+  background: linear-gradient(140deg, #f3efe3 40%, #f7f8f8);
 }
 .stat:nth-child(2) {
-  background: linear-gradient(140deg, #fff 40%, #f7f3ff);
+  background: linear-gradient(140deg, #f3efe3 40%, #f8faf9);
 }
 .stat:nth-child(3) {
-  background: linear-gradient(140deg, #fff 40%, #fff8ed);
+  background: linear-gradient(140deg, #f3efe3 40%, #fff8ed);
 }
 .stat:nth-child(4) {
-  background: linear-gradient(140deg, #fff 40%, #ebfbf5);
+  background: linear-gradient(140deg, #f3efe3 40%, #ebfbf5);
 }
 .stat:hover {
   transform: translateY(-2px);
@@ -1030,7 +1030,7 @@ aside nav button.selected {
     display: none;
   }
   .social .networks button[aria-pressed="true"] {
-    border-color: #c3d5ff98;
+    border-color: #dde5e198;
   }
   .social .networks button[aria-pressed="false"] {
     opacity: 0.64;
@@ -1126,7 +1126,7 @@ aside nav button.selected {
 .requests{container: requests / inline-size}
 .requests-layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,34%,415px);align-items:start;gap:24px;}
 .request-queue{grid-area:1/1;min-width:0;scroll-margin-top:90px;container: queue / inline-size}
-.request-form{grid-area:1/2;min-width:0;padding:24px;border-radius:17px;background:#fff;box-shadow:0 6px 24px #17277108,0 0 0 1px #1828500c;animation:enter .24s;}
+.request-form{grid-area:1/2;min-width:0;padding:24px;border-radius:17px;background:#f3efe3;box-shadow:0 6px 24px #27615108,0 0 0 1px #22463c0c;animation:enter .24s;}
 .request-form h2 {display:flex;align-items:center;gap:11px;font-size:1.16rem;letter-spacing:-.03em}
 .request-form h2 span,.requests .empty svg {display:grid;place-items:center;background:var(--tint);color:var(--blue);border-radius:11px;width:34px;height:34px}
 .requests .empty svg{width:54px;height:54px;padding:13px;border-radius:17px}
@@ -1134,9 +1134,9 @@ aside nav button.selected {
 .request-form input{margin-bottom:0}
 .request-form textarea{line-height:1.5}
 .request-form .primary{min-height:45px}
-.request-form :is(input,textarea)::placeholder{color:#7a849a}
+.request-form :is(input,textarea)::placeholder{color:#779d93}
 .requests [role=alert]{color:#a62339;background:#fff1f2;font-size:.88rem;padding:12px;border-radius:10px;}
-.request-source{font-weight:550;background:#edf2fb;color:#50618e;border-radius:6px;padding:3px 7px;font-size:.74rem}
+.request-source{font-weight:550;background:#f3f5f4;color:#5b8378;border-radius:6px;padding:3px 7px;font-size:.74rem}
 .incoming .intake-actions{margin-top:16px}
 .intake-head .intake-actions{flex-shrink:0}
 @container queue (max-width:530px){
