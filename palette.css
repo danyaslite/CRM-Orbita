@@ -85,7 +85,7 @@
   background:#30343a;color:#c5cbd2;border-color:#41464d
 }
 .app .negative,.app .late {color:#e498a1;background:#38272c}
-.app .trend:not(.negative) {color:#a7c7b5;background:#26352e}
+.app .trend:not(.negative) {color:#d5dbe2;background:#26352e}
 .app :is(.link,.blue,.forecast-stage,.section-eyebrow) {color:var(--blue)}
 .app :is(.blue,.green,.today) {background-color:transparent}
 .app :is(.forecast-total span,.forecast-row small,.attention-row small,.social .lead-content p,
@@ -96,7 +96,7 @@
 .app .toast {background:var(--raised);color:var(--ink);border:1px solid var(--line)}
 .app kbd {background:var(--raised);color:var(--sub);border-color:var(--line)}
 .app .social .radar-tabs button b {background:var(--surface);color:var(--sub)}
-.app .social .lead-tools .existing {background:#26352e;color:#a7c7b5;border-color:#394b40}
+.app .social .lead-tools .existing {background:#26352e;color:#d5dbe2;border-color:#394b40}
 .app .stage {--color:#929ca7 !important}
 .app .radar-dot {background:#a7c7b5}
 .app .title h1,.app .social .social-hero h1 {letter-spacing:-.045em;font-weight:650}
@@ -151,3 +151,11 @@
 .app .requests .intake-head p {color:#b1b7bf}
 .app .requests .request-source {background:#30343a}
 .app .requests .request-form label {color:#c3c8cf}
+/* Neutral foregrounds for navigation and secondary copy */
+.app .pipeline,.app .pipeline svg,.app .auth-actions button:not(.primary),
+.app .panel > p,.app .profile small {color:#b4bbc4}
+.app .pipeline:hover {background:#292c30;color:#e7e9ec}
+.app .auth-actions button:not(.primary):hover {color:#e7e9ec}
+.app .trend:not(.negative),.app .social .lead-tools .existing {
+  color:#c3cbd3;background:#30343a;border-color:#41464d
+}

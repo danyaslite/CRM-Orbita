@@ -94,7 +94,7 @@ aside nav button.radar-nav {
   letter-spacing: -0.036em;
 }
 .social-hero p {
-  color: #ebefed;
+  color:#d5dbe2;
   margin: 8px 0 23px;
   font-size: 0.955rem;
   line-height: 1.45;
@@ -107,7 +107,7 @@ aside nav button.radar-nav {
   padding: 6px 6px 6px 17px;
   border-radius: 14px;
   background: #f3efe3;
-  color: #6f968c;
+  color:#aeb5bd;
   box-shadow: 0 7px 25px #16312a42;
   transition: box-shadow 0.2s;
 }
@@ -136,7 +136,7 @@ aside nav button.radar-nav {
   margin-top: 18px;
 }
 .networks button {
-  color: #f7f9f8;
+  color:#d5dbe2;
   background: #245447a1;
   border: 1px solid #f3efe336;
   min-height: 36px;
@@ -190,7 +190,7 @@ aside nav button.radar-nav {
 }
 .hints button {
   font-size: 0.84rem;
-  color: #57a791;
+  color:#aeb5bd;
   font-weight: 480;
 }
 .hints button:hover {
@@ -226,7 +226,7 @@ aside nav button.radar-nav {
 }
 .radar-tabs button {
   min-height: 46px;
-  color: #61877d;
+  color:#aeb5bd;
   font-weight: 550;
   letter-spacing: -0.015em;
   border-radius: 0;
@@ -292,7 +292,7 @@ aside nav button.radar-nav {
   max-width: 185px;
   cursor: pointer;
   padding-block: 6px;
-  color: #527269;
+  color:#aeb5bd;
   font-weight: 500;
 }
 .source-errors {
@@ -319,12 +319,12 @@ aside nav button.radar-nav {
 .source-line {
   flex-wrap: wrap;
   gap: 5px 10px;
-  color: #668e83;
+  color:#aeb5bd;
   font-size: 0.82rem;
   overflow-wrap: anywhere;
 }
 .source-line b {
-  color: #405852;
+  color:#aeb5bd;
   font-size: 0.86rem;
 }
 .source-line time {
@@ -340,15 +340,15 @@ aside nav button.radar-nav {
   white-space: nowrap;
 }
 .demand {
-  color: #0a775e;
+  color:#aeb5bd;
   background: #e0f7ee;
 }
 .type-label {
   background: #f5f8f7;
-  color: #69aa99;
+  color:#aeb5bd;
 }
 .lead-name {
-  color: #20312d;
+  color:#aeb5bd;
   font-size: 1.035rem;
   line-height: 1.38;
   font-weight: 630;
@@ -360,10 +360,10 @@ aside nav button.radar-nav {
   color: var(--blue);
 }
 .lead-name svg {
-  color: #799e94;
+  color:#aeb5bd;
 }
 .lead-content p {
-  color: #4f6d65;
+  color:#aeb5bd;
   font-size: 0.926rem;
   margin: 5px 0 0;
   max-width: 79ch;
@@ -391,7 +391,7 @@ aside nav button.radar-nav {
   font-weight: 480;
   font-size: 0.8rem;
   gap: 4px;
-  color: #5bb69e;
+  color:#aeb5bd;
 }
 .lead-tools {
   margin-left: auto;
@@ -403,7 +403,7 @@ aside nav button.radar-nav {
   font-size: 0.85rem;
   min-height: 36px;
   padding: 0 12px;
-  color: #56bba0;
+  color:#aeb5bd;
   border-color: #e9eeec;
 }
 .lead-tools .outline:hover,
@@ -411,7 +411,7 @@ aside nav button.radar-nav {
   background: #f6f8f7;
 }
 .lead-tools .existing {
-  color: #0c8160;
+  color:#aeb5bd;
   background: #f2fbf9;
   border-color: #daefea;
 }
@@ -423,7 +423,7 @@ aside nav button.radar-nav {
   min-height: 181px;
   justify-content: center;
   text-align: center;
-  color: #5bb39b;
+  color:#aeb5bd;
   font-size: 0.925rem;
 }
 .radar-list .empty {
@@ -720,7 +720,7 @@ aside nav button.radar-nav {
   margin: 0 0 14px;
 }
 .niche-row label {
-  color: #edf2f0;
+  color:#d5dbe2;
   font-size: 0.9rem;
 }
 .niche-row select {
@@ -747,7 +747,7 @@ aside nav button.radar-nav {
   display: flex;
   align-items: center;
   gap: 6px;
-  color: #eaeeec;
+  color:#d5dbe2;
   font-size: 0.815rem;
   white-space: nowrap;
   margin-left: auto;
@@ -756,7 +756,7 @@ aside nav button.radar-nav {
   margin-bottom: 17px;
 }
 .matched-key {
-  color: #597a71;
+  color:#aeb5bd;
 }
 .result-summary {
   display: flex;
@@ -764,17 +764,17 @@ aside nav button.radar-nav {
   gap: 20px;
   flex-wrap: wrap;
   font-size: 0.83rem;
-  color: #5a7d73;
+  color:#aeb5bd;
   padding: 0 24px 16px;
 }
 .result-summary b {
-  color: #253e37;
+  color:#aeb5bd;
   margin-left: 4px;
 }
 .watch-terms {
   font-size: 0.92rem;
   overflow-wrap: anywhere;
-  color: #456059;
+  color:#aeb5bd;
 }
 @container (max-width:850px) {
   .radar-controls .hints {
@@ -856,7 +856,7 @@ aside nav button.radar-nav {
 .social .lead-extra .matched-key {
   padding: 1px 5px;
   background: #f5f8f7;
-  color: #5a8176;
+  color:#aeb5bd;
   border-radius: 4px;
 }
 .intake-head {
@@ -883,7 +883,7 @@ aside nav button.radar-nav {
 }
 .intake-head p {
   margin: 6px 0 0;
-  color: #eff3f1;
+  color:#d5dbe2;
   font-size: 0.94rem;
 }
 .intake-actions,
@@ -908,7 +908,7 @@ aside nav button.radar-nav {
 }
 .intake-head .primary {
   background: #f3efe3;
-  color: #4bad92;
+  color:#aeb5bd;
 }
 .incoming {
   padding: 22px 26px;
@@ -933,7 +933,7 @@ aside nav button.radar-nav {
 .incoming p {
   white-space: pre-wrap;
   max-width: 76ch;
-  color: #47625b;
+  color:#aeb5bd;
   margin: 10px 0 16px;
 }
 .incoming small {
@@ -958,7 +958,7 @@ aside .fav {
 }
 aside nav button.selected {
   background: linear-gradient(104deg, #eff3f1, #f5f7f6);
-  color: #52ba9e;
+  color:#aeb5bd;
 }
 .lanehead .counter {
   background: var(--tone-bg);
@@ -1134,9 +1134,9 @@ aside nav button.selected {
 .request-form input{margin-bottom:0}
 .request-form textarea{line-height:1.5}
 .request-form .primary{min-height:45px}
-.request-form :is(input,textarea)::placeholder{color:#779d93}
+.request-form :is(input,textarea)::placeholder{color:#aeb5bd}
 .requests [role=alert]{color:#a62339;background:#fff1f2;font-size:.88rem;padding:12px;border-radius:10px;}
-.request-source{font-weight:550;background:#f3f5f4;color:#5b8378;border-radius:6px;padding:3px 7px;font-size:.74rem}
+.request-source{font-weight:550;background:#f3f5f4;color:#aeb5bd;border-radius:6px;padding:3px 7px;font-size:.74rem}
 .incoming .intake-actions{margin-top:16px}
 .intake-head .intake-actions{flex-shrink:0}
 @container queue (max-width:530px){

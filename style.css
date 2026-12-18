@@ -127,7 +127,7 @@ strong {
   font-weight: 625;
 }
 p {
-  color: #57776f;
+  color:#aeb5bd;
   line-height: 1.58;
   margin: 12px 0 22px;
 }
@@ -147,16 +147,16 @@ a,
 }
 .link:hover,
 a:hover {
-  color: #41a389;
+  color:#aeb5bd;
 }
 .late {
   color: #d84654 !important;
 }
 .green {
-  color: #149778 !important;
+  color:#aeb5bd !important;
 }
 .today {
-  color: #60bfa6 !important;
+  color:#aeb5bd !important;
 }
 .spacer {
   flex: 1;
@@ -236,13 +236,13 @@ footer,
 .icon {
   width: 33px;
   height: 33px;
-  color: #527269;
+  color:#aeb5bd;
   flex-shrink: 0;
 }
 .icon:hover,
 .menuitem:hover {
   background: #f2f5f4;
-  color: #1e342e;
+  color:#aeb5bd;
 }
 .ava {
   display: inline-grid;
@@ -251,7 +251,7 @@ footer,
   object-fit: cover;
   border-radius: 50%;
   background: #eff2f1;
-  color: #5ab39b;
+  color:#aeb5bd;
   font-size: 0.875rem;
 }
 .loading {
@@ -286,7 +286,7 @@ aside {
   justify-content: flex-start;
   gap: 9px;
   padding-left: 9px;
-  color: #152621;
+  color:#aeb5bd;
   letter-spacing: -0.04em;
   font-size: 1.53rem;
 }
@@ -308,7 +308,7 @@ aside :is(nav, .fav) button {
   min-height: 43px;
   gap: 13px;
   font-size: 0.92rem;
-  color: #527269;
+  color:#aeb5bd;
   letter-spacing: -0.015em;
   border-radius: 10px;
 }
@@ -327,7 +327,7 @@ aside :is(nav, .fav) button:hover {
 }
 aside nav button.selected,
 aside nav button.selected:hover {
-  color: #67c3aa;
+  color:#aeb5bd;
   background: #f3f6f5;
   font-weight: 610;
 }
@@ -339,7 +339,7 @@ nav em,
   min-width: 21px;
   padding: 1px 5px;
   border-radius: 6px;
-  color: #597a71;
+  color:#aeb5bd;
   background: #f0f3f2;
   font-weight: 560;
 }
@@ -356,7 +356,7 @@ nav em {
 }
 .fav h4 {
   margin: 0 14px 9px;
-  color: #81a39a;
+  color:#aeb5bd;
   font-size: 0.755rem;
   letter-spacing: 0.065em;
   text-transform: uppercase;
@@ -423,7 +423,7 @@ kbd {
   font:
     500 0.75rem Inter,
     sans-serif;
-  color: #6c9489;
+  color:#aeb5bd;
   border: 1px solid var(--line);
   border-radius: 5px;
   background: #f3efe3;
@@ -432,7 +432,7 @@ kbd {
 }
 .bell {
   position: relative;
-  color: #3f5851;
+  color:#aeb5bd;
 }
 .bell .lucide {
   width: 21px;
@@ -487,7 +487,7 @@ kbd {
 .pipeline {
   gap: 7px;
   letter-spacing: -0.013em;
-  color: #5e8278;
+  color:#aeb5bd;
   padding: 7px 6px;
 }
 .pipeline span {
@@ -550,7 +550,7 @@ kbd {
 .stat-label {
   gap: 8px;
   letter-spacing: -0.012em;
-  color: #5b7e74;
+  color:#aeb5bd;
   font-weight: 490;
 }
 .stat b {
@@ -567,7 +567,7 @@ kbd {
 .trend {
   margin-top: 2px;
   font-size: 0.78rem;
-  color: #0b9267;
+  color:#aeb5bd;
   background: #e5f8ee;
   border-radius: 6px;
   display: flex;
@@ -621,7 +621,7 @@ kbd {
   padding: 7px 14px;
   line-height: 18px;
   font-size: 0.865rem;
-  color: #648b80;
+  color:#aeb5bd;
   justify-content: center;
   white-space: nowrap;
   letter-spacing: -0.015em;
@@ -671,7 +671,7 @@ kbd {
 }
 .counter {
   background: #eeece9;
-  color: #597a71;
+  color:#aeb5bd;
 }
 .lanehead button {
   margin-left: auto;
@@ -781,7 +781,7 @@ kbd {
   position: relative;
   width: 24px;
   height: 24px;
-  color: #7ea198;
+  color:#aeb5bd;
   align-self: flex-start;
   margin: -2px -5px 0 -7px;
 }
@@ -806,11 +806,11 @@ kbd {
   padding: 3px 8px;
   letter-spacing: -0.01em;
   background: #f3f2ef;
-  color: #587a71;
+  color:#aeb5bd;
 }
 .t0 {
   background: #f4f7f6;
-  color: #66b5a0;
+  color:#aeb5bd;
 }
 .t1 {
   background: #ffe9f3;
@@ -822,11 +822,11 @@ kbd {
 }
 .t3 {
   background: #e0f7f5;
-  color: #137f76;
+  color:#aeb5bd;
 }
 .t4 {
   background: #f3f5f4;
-  color: #56af97;
+  color:#aeb5bd;
 }
 .cardbottom {
   padding-top: 12px;
@@ -835,7 +835,7 @@ kbd {
   font-weight: 470;
 }
 .cardbottom span {
-  color: #62877d;
+  color:#aeb5bd;
   gap: 6px;
   font-size: 0.81rem;
 }
@@ -955,7 +955,7 @@ label {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  color: #455f58;
+  color:#aeb5bd;
   font-size: 0.87rem;
   font-weight: 525;
   min-width: 0;
@@ -1160,7 +1160,7 @@ dialog .contact {
   gap: 5px;
 }
 .calendar .outside {
-  color: #81a39a;
+  color:#aeb5bd;
   background: #f3efe3;
 }
 .calendar button:hover,
@@ -1553,11 +1553,11 @@ dialog .contact {
 }
 .t4 {
   background: #f2f5f4;
-  color: #4db196;
+  color:#aeb5bd;
 }
 .t3 {
   background: #e0f6ee;
-  color: #107a60;
+  color:#aeb5bd;
 }
 @media (min-width: 1051px) and (max-width: 1120px) {
   .stat .spark {
@@ -1594,7 +1594,7 @@ dialog .contact {
   padding: 7px 8px;
   gap: 6px;
   white-space: nowrap;
-  color: #56776e;
+  color:#aeb5bd;
   letter-spacing: -0.02em;
   font-size: 0.86rem;
 }
@@ -1613,14 +1613,14 @@ dialog .contact {
 }
 .quick .quick-today b {
   background: #eff2f1;
-  color: #51ba9e;
+  color:#aeb5bd;
 }
 .quick button:hover {
   background: #ecf1ef;
 }
 .quick button[aria-pressed="true"] {
   background: #f0f3f2;
-  color: #4db599;
+  color:#aeb5bd;
 }
 .quick button[aria-pressed="true"] b {
   color: #f3efe3;
@@ -1648,7 +1648,7 @@ dialog .contact {
   position: relative;
 }
 .history-link {
-  color: #71988e;
+  color:#aeb5bd;
   width: 29px;
   height: 30px;
   margin-right: -5px;
@@ -1734,11 +1734,11 @@ dialog .contact {
 .add-step,
 .outcome {
   font-size: 0.83rem;
-  color: #5c7e75;
+  color:#aeb5bd;
   min-height: 34px;
 }
 .outcome.won {
-  color: #0d8460;
+  color:#aeb5bd;
 }
 .next-cell .next-task {
   width: 218px;
@@ -1791,10 +1791,10 @@ dialog .contact {
   padding: 7px;
   gap: 5px;
   font-size: 0.84rem;
-  color: #55756c;
+  color:#aeb5bd;
 }
 .timeline .kinds button[aria-pressed="true"] {
-  color: #5ebfa5;
+  color:#aeb5bd;
   background: #f4f6f5;
 }
 .timeline form .primary {
@@ -1829,13 +1829,13 @@ dialog .contact {
   flex-shrink: 0;
   height: 31px;
   background: #f6f8f7;
-  color: #67c3aa;
+  color:#aeb5bd;
   border-radius: 50%;
 }
 .timeline li p {
   margin: 3px 0 0;
   font-size: 0.933rem;
-  color: #2e433d;
+  color:#aeb5bd;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
@@ -1885,13 +1885,13 @@ dialog .contact {
   transform: translateX(18px);
 }
 .auth-actions{display:flex;align-items:center;gap:12px}
-.auth-actions button{min-height:42px;font-weight:600;color:#4eb99c}
+.auth-actions button{min-height:42px;font-weight:600;color:#aeb5bd}
 .auth-actions button.primary{color:#f3efe3;padding:0 16px}
 .demo-caption{background:#3b937b linear-gradient(110deg,#276051,#58baa0);color:#f3efe3;display:flex;align-items:center;gap:18px;padding:12px var(--pad);font-size:14px}
 .demo-caption div{display:grid;gap:2px;margin-right:auto}
-.demo-caption span{color:#ebf0ee;font-size:13px}
+.demo-caption span{color:#d5dbe2;font-size:13px}
 .demo-caption button,.demo-caption a{color:#f3efe3;min-height:42px;font-weight:600}
-.demo-caption a{background:#f3efe3;color:#3b937b;padding:0 16px;border-radius:12px}
+.demo-caption a{background:#f3efe3;color:#aeb5bd;padding:0 16px;border-radius:12px}
 .demo-caption button:hover{text-decoration:underline}
 .demo-caption a:hover{background:#f2f5f4}
 @media(max-width:680px){
@@ -1917,14 +1917,14 @@ dialog:has(.account-frame){width:min(466px,96vw);max-height:94dvh;padding:0;over
 .signout{display:block;padding:12px;color:var(--sub);font-size:14px;text-decoration:none}
 .signout:hover{color:var(--blue)}
 .app .card,.app .panel,.app .stat{box-shadow:0 3px 14px #346d5e09,0 0 0 1px #346d5e10}
-.app .logo{color:#44ab8f}
+.app .logo{color:#aeb5bd}
 .app .workspace{background:linear-gradient(180deg,#f5f7f6 0,transparent 330px)}
 @media(max-width:760px){
   .app .workspace{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
   .dock{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;inset:auto 0 0;z-index:3;background:#f3efe3;border-top:1px solid var(--line);box-shadow:0 -6px 24px #224c4109;padding:6px 4px calc(5px + env(safe-area-inset-bottom))}
-  .dock button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;color:#5c7e75;min-width:0;height:54px;border-radius:14px}
+  .dock button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;color:#aeb5bd;min-width:0;height:54px;border-radius:14px}
   .dock svg{width:21px;height:21px}
-  .dock [aria-current]{background:var(--tint);color:#4eb99c}
+  .dock [aria-current]{background:var(--tint);color:#aeb5bd}
   .dock em{position:absolute;top:0;left:58%;border-radius:16px;padding:1px 5px;background:#5bbea3;color:#f3efe3;font-style:normal}
   .app .board:not(.single){grid-template-columns:repeat(4,86%);scroll-snap-type:x mandatory;overscroll-behavior-x:contain}
   .app .lane{scroll-snap-stop:always}
